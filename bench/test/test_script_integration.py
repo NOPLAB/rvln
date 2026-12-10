@@ -23,9 +23,11 @@ def shell(script, args, tmp_path, overrides=None):
         tool = tools / name
         tool.write_text(
             "#!/usr/bin/env bash\n"
-            'printf "%s\\0" "$0" "$USIM_ROOT" "${RVLN_ROOT:-}" "${PYTHONPATH:-}" "$@" >> "$ARGV_LOG"\n'
+            'printf "%s\\0" "$0" "$USIM_ROOT" "${RVLN_ROOT:-}" "${PYTHONPATH:-}" "$@"'
+            ' >> "$ARGV_LOG"\n'
             'printf "\\n" >> "$ARGV_LOG"\n'
-            'if [[ ${FAKE_FAIL_BASE:-0} == 1 && " $* " == *"/Dockerfile.gazebo "* ]]; then exit 7; fi\n',
+            'if [[ ${FAKE_FAIL_BASE:-0} == 1 && " $* " == *"/Dockerfile.gazebo "* ]]; '
+            "then exit 7; fi\n",
             encoding="utf-8",
         )
         tool.chmod(0o755)

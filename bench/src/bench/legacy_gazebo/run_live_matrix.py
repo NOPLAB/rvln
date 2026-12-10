@@ -201,7 +201,8 @@ def main() -> None:
         error = config.slurm_error or config.remote_bench_root + "/runs/slurm-%j.err"
         statement = (
             f"mkdir -p {q(config.remote_bench_root + '/runs')}; "
-            f"export RVLN_BENCH_ROOT={q(config.remote_bench_root)} RVLN_BENCH_WORKSPACE={q(config.remote_rvln_root)}; "
+            f"export RVLN_BENCH_ROOT={q(config.remote_bench_root)} "
+            f"RVLN_BENCH_WORKSPACE={q(config.remote_rvln_root)}; "
             f"sbatch --parsable --chdir={q(config.remote_bench_root)} "
             f"--output={q(output)} --error={q(error)} "
             f"{q(config.remote_bench_root + '/scripts/slurm_live.sbatch')} "

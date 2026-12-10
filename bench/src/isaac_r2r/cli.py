@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
-import subprocess as subprocess  # compatibility: callers patch the historical worker launch location
+
+# Compatibility: callers patch the historical worker launch location.
+import subprocess as subprocess
 from pathlib import Path
 
 
