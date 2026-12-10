@@ -1,0 +1,393 @@
+{
+  "schema": 1,
+  "models": {
+    "navida": {
+      "label": "NaVIDA",
+      "modality": "言語 + RGB",
+      "checkpoint": "/mnt/workspace/nop/lab/rlvln/models/NaVIDA",
+      "status": "GPU ロードと閉ループ確認"
+    },
+    "cma": {
+      "label": "CMA_PM_DA_Aug",
+      "modality": "言語 + RGB-D",
+      "checkpoint": "/mnt/workspace/nop/lab/rvln/bench/runs/datasets/cma_pm_da_aug.pth",
+      "status": "GPU ロード確認"
+    },
+    "omnivla_edge": {
+      "label": "OmniVLA-edge",
+      "modality": "言語 + RGB（画像/姿勢ゴールにも対応）",
+      "checkpoint": "/mnt/workspace/nop/lab/rvln/bench/runs/datasets/omnivla-edge/omnivla-edge.pth",
+      "status": "GPU ロード確認。閉ループ進行は試行記録を参照"
+    },
+    "omnivla": {
+      "label": "OmniVLA-original",
+      "modality": "言語を選択可能。画像/姿勢にも対応",
+      "checkpoint": "/mnt/workspace/nop/hf_cache/hub/models--NHirose--omnivla-original/snapshots/e36a84d4923c041149d441f93f3bdb7092bb5f07",
+      "status": "記録済みの重みパスなし（statx: No such file or directory）"
+    },
+    "asyncvla": {
+      "label": "AsyncVLA",
+      "modality": "言語を選択可能。画像/姿勢にも対応",
+      "checkpoint": "/mnt/workspace/nop/raspicat_vla/models/AsyncVLA_release",
+      "status": "記録済みの重みパスなし（statx: No such file or directory）"
+    },
+    "navila": {
+      "label": "NaVILA",
+      "modality": "言語 + RGB",
+      "checkpoint": "/mnt/workspace/nop/raspicat_vla/models/navila-llama3-8b-8f",
+      "status": "記録済みの重みパスなし（statx: No such file or directory）"
+    },
+    "movla": {
+      "label": "MoVLA Stage A",
+      "modality": "言語 + RGB + 運動履歴",
+      "checkpoint": "/mnt/workspace/nop/vla/runs/stage_a_v9b/checkpoint.pt",
+      "status": "9月比較に使ったチェックポイントなし。別の10月試験重みは代用せず"
+    },
+    "mbra": {
+      "label": "MBRA",
+      "modality": "対象外",
+      "checkpoint": null,
+      "status": "AsyncVLA/OmniVLA が使う prismatic 実装。RVLN に独立ポリシーとしての登録・チェックポイントなし"
+    }
+  },
+  "groups": [
+    {
+      "model": "navida",
+      "scene": "corridor",
+      "n_runs": 1,
+      "success_rate": 0,
+      "spl": 0.0,
+      "mean_path_length_m": 0.8569698322323699,
+      "mean_final_distance_m": 2.6003495111985555,
+      "mean_obstacle_collisions": 4,
+      "mean_raw_contact_onsets": 4,
+      "mean_inference_ms": 413.610322422094,
+      "n_timeouts": 1
+    },
+    {
+      "model": "navida",
+      "scene": "galileo",
+      "n_runs": 2,
+      "success_rate": 0,
+      "spl": 0.0,
+      "mean_path_length_m": 0.34487887649088345,
+      "mean_final_distance_m": 2.598138454510809,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": 5,
+      "mean_inference_ms": 418.78718494748074,
+      "n_timeouts": 1
+    },
+    {
+      "model": "cma",
+      "scene": "corridor",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "cma",
+      "scene": "galileo",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "omnivla_edge",
+      "scene": "corridor",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "omnivla_edge",
+      "scene": "galileo",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "omnivla",
+      "scene": "corridor",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "omnivla",
+      "scene": "galileo",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "asyncvla",
+      "scene": "corridor",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "asyncvla",
+      "scene": "galileo",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "navila",
+      "scene": "corridor",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "navila",
+      "scene": "galileo",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "movla",
+      "scene": "corridor",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    },
+    {
+      "model": "movla",
+      "scene": "galileo",
+      "n_runs": 0,
+      "success_rate": null,
+      "spl": null,
+      "mean_path_length_m": null,
+      "mean_final_distance_m": null,
+      "mean_obstacle_collisions": null,
+      "mean_raw_contact_onsets": null,
+      "mean_inference_ms": null,
+      "n_timeouts": null
+    }
+  ],
+  "runs": [
+    {
+      "episode": "c01",
+      "seed": 0,
+      "success": false,
+      "spl": 0.0,
+      "path_length_m": 0.8569698322323699,
+      "final_distance_m": 2.6003495111985555,
+      "steps": 11,
+      "latencies_ms": [
+        344.9945170432329,
+        350.0011768192053,
+        367.12579405866563,
+        387.5398859381676,
+        398.74819898977876,
+        412.0369020383805,
+        442.30514601804316,
+        446.689095813781,
+        455.96376387402415,
+        467.8450122009963,
+        476.46405384875834
+      ],
+      "stop_reason": "timeout",
+      "timeout": true,
+      "error": "TimeoutError('primitive motion deadline or stale ground-truth pose')",
+      "start_xyyaw": [
+        -0.0038995039649307728,
+        4.781346797244623e-05,
+        0.0012976784765060148
+      ],
+      "final_xyyaw": [
+        -0.21379566192626953,
+        -0.43447598814964294,
+        1.6063312177585256
+      ],
+      "slurm_job_id": 7514,
+      "model": "navida",
+      "scene": "corridor",
+      "contact_onsets": 4,
+      "contact_obstacles": [
+        "left_wall",
+        "red_marker",
+        "right_wall"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": 4,
+      "container_exit": 1,
+      "valid_run": true
+    },
+    {
+      "episode": "g01",
+      "seed": 0,
+      "success": false,
+      "spl": 0.0,
+      "path_length_m": 0.2648026579266835,
+      "final_distance_m": 2.1145115734336923,
+      "steps": 16,
+      "latencies_ms": [
+        319.8023869190365,
+        307.46341799385846,
+        350.9222019929439,
+        359.75402407348156,
+        372.6774491369724,
+        398.01950310356915,
+        398.1992960907519,
+        444.3842510227114,
+        465.37344297394156,
+        462.6170010305941,
+        464.4794361665845,
+        447.08381104283035,
+        484.5892989542335,
+        460.01354209147394,
+        446.4519510511309,
+        445.53919113241136
+      ],
+      "stop_reason": "timeout",
+      "timeout": true,
+      "error": null,
+      "start_xyyaw": [
+        1.6852660179138184,
+        2.3818893432617188,
+        3.101110047429533
+      ],
+      "final_xyyaw": [
+        1.7250934839248657,
+        2.3925206661224365,
+        0.2639350087482531
+      ],
+      "slurm_job_id": 7515,
+      "model": "navida",
+      "scene": "galileo",
+      "contact_onsets": 4,
+      "contact_obstacles": [
+        "mesh"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": null,
+      "container_exit": 0,
+      "valid_run": true
+    },
+    {
+      "episode": "g02",
+      "seed": 0,
+      "success": false,
+      "spl": 0.0,
+      "path_length_m": 0.4249550950550834,
+      "final_distance_m": 3.0817653355879253,
+      "steps": 20,
+      "latencies_ms": [
+        338.74833583831787,
+        328.0840858351439,
+        343.91197212971747,
+        358.9548571035266,
+        372.6151629816741,
+        408.62187393940985,
+        410.09000316262245,
+        450.4394670948386,
+        447.5892409682274,
+        458.09611794538796,
+        445.74468303471804,
+        447.09908915683627,
+        446.70451106503606,
+        460.38145502097905,
+        458.73889117501676,
+        446.4816730469465,
+        445.94803382642567,
+        463.0211328621954,
+        458.20401003584266,
+        459.4938571099192
+      ],
+      "stop_reason": "action_limit",
+      "timeout": false,
+      "error": null,
+      "start_xyyaw": [
+        -2.6925976276397705,
+        5.11711311340332,
+        -0.034140727652693555
+      ],
+      "final_xyyaw": [
+        -2.6314308643341064,
+        4.964597225189209,
+        -0.5643291532643296
+      ],
+      "slurm_job_id": 7516,
+      "model": "navida",
+      "scene": "galileo",
+      "contact_onsets": 6,
+      "contact_obstacles": [
+        "mesh"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": null,
+      "container_exit": 0,
+      "valid_run": true
+    }
+  ]
+}
