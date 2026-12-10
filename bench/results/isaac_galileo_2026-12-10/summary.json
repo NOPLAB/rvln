@@ -35,7 +35,7 @@
       "revision": "e36a84d4923c041149d441f93f3bdb7092bb5f07",
       "license": "MIT (HF) / Llama 2 Community License (基盤)",
       "checkpoint": "/mnt/workspace/nop/models/omnivla-original",
-      "status": "固定 revision を取得・同 revision の dry-run で欠落 0。閉ループ未実行"
+      "status": "固定 revision 取得済み。RTX 5070 Ti BF16 のスモークで (8, 4) を確認（7565）。RTX 4080 ワーカー 7569 で c01 seed 0 閉ループ確認、7570–7584 を投入"
     },
     "asyncvla": {
       "label": "AsyncVLA",
@@ -44,7 +44,7 @@
       "revision": "de7a16cbbad8865a839cb34fde067d656f4f4b44",
       "license": "MIT (HF) / Llama 2 Community License (基盤)",
       "checkpoint": "/mnt/workspace/nop/models/AsyncVLA_release",
-      "status": "固定 revision を取得・同 revision の dry-run で欠落 0。閉ループ未実行"
+      "status": "16 GB の標準 BF16 推論 OOM（7564、72 MiB 要求）。未使用 action head の CPU 退避と CUDA expandable segments で cloud/edge スモーク成功（7568）。閉ループ 7588–7602 を投入"
     },
     "navila": {
       "label": "NaVILA",
@@ -53,7 +53,7 @@
       "revision": "b2294e96581454468d6b94f38201f4f965ef48b7",
       "license": "重みの HF 表記なし / Meta Llama 3 Community License (基盤) / Apache-2.0 (コードのみ)",
       "checkpoint": "/mnt/workspace/nop/models/navila-llama3-8b-8f",
-      "status": "固定 revision を取得・同 revision の dry-run で欠落 0。閉ループ未実行"
+      "status": "16 GB で LLM の自動 CPU 退避後に RVLN の .to(cuda) が NotImplementedError: Cannot copy out of meta tensor; no data!（7566）。無量子化 CPU 退避を保持する 7606 も空応答で ValueError: unrecognized NaVILA action: ''。閉ループ未計測"
     },
     "movla": {
       "label": "MoVLA Stage A",
@@ -153,15 +153,15 @@
     {
       "model": "omnivla",
       "scene": "corridor",
-      "n_runs": 0,
-      "success_rate": null,
-      "spl": null,
-      "mean_path_length_m": null,
-      "mean_final_distance_m": null,
-      "mean_obstacle_collisions": null,
-      "mean_raw_contact_onsets": null,
-      "mean_inference_ms": null,
-      "n_timeouts": null
+      "n_runs": 1,
+      "success_rate": 0,
+      "spl": 0.0,
+      "mean_path_length_m": 4.237155406606756,
+      "mean_final_distance_m": 1.9526614139645935,
+      "mean_obstacle_collisions": 0,
+      "mean_raw_contact_onsets": 0,
+      "mean_inference_ms": 152.46699909997605,
+      "n_timeouts": 1
     },
     {
       "model": "omnivla",
@@ -888,6 +888,84 @@
       "seed": 0,
       "success": false,
       "spl": 0.0,
+      "path_length_m": 4.237155406606756,
+      "final_distance_m": 1.9526614139645935,
+      "steps": 41,
+      "latencies_ms": [
+        1143.1378489360213,
+        125.922208186239,
+        140.43913106434047,
+        140.35275718197227,
+        125.4631388001144,
+        125.73511991649866,
+        142.82717602327466,
+        125.67385099828243,
+        125.770369078964,
+        125.79216388985515,
+        125.78122410923243,
+        125.97287399694324,
+        125.93389209359884,
+        125.74193510226905,
+        125.74246106669307,
+        125.73734996840358,
+        125.7720529101789,
+        125.74304197914898,
+        125.70985802449286,
+        125.76056900434196,
+        125.62396004796028,
+        125.61905197799206,
+        125.83874096162617,
+        125.78411400318146,
+        125.75473706237972,
+        125.9358290117234,
+        125.47716405242682,
+        125.74648880399764,
+        125.6809460464865,
+        125.66172890365124,
+        137.5853030476719,
+        131.6244739573449,
+        125.68247388117015,
+        125.6443599704653,
+        125.68897008895874,
+        125.77573396265507,
+        125.7055641617626,
+        125.7478550542146,
+        140.04216599278152,
+        125.69442694075406,
+        125.82385283894837
+      ],
+      "stop_reason": "timeout",
+      "timeout": true,
+      "error": null,
+      "start_xyyaw": [
+        -0.0038995039649307728,
+        4.781346797244623e-05,
+        0.0012976784765060148
+      ],
+      "final_xyyaw": [
+        0.39801985025405884,
+        0.05157608538866043,
+        0.09133391531918247
+      ],
+      "slurm_job_id": 7570,
+      "model": "omnivla",
+      "scene": "corridor",
+      "contact_onsets": 0,
+      "contact_obstacles": [
+        "left_wall",
+        "red_marker",
+        "right_wall"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": 0,
+      "container_exit": 0,
+      "valid_run": true
+    },
+    {
+      "episode": "c01",
+      "seed": 0,
+      "success": false,
+      "spl": 0.0,
       "path_length_m": 4.485155539940512,
       "final_distance_m": 0.5521972519153803,
       "steps": 65,
@@ -1368,7 +1446,9 @@
       ]
     },
     "omnivla": {
-      "c01": [],
+      "c01": [
+        0
+      ],
       "g01": [],
       "g02": [],
       "g03": [],

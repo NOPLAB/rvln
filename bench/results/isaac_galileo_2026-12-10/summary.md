@@ -6,7 +6,7 @@
 | CMA_PM_DA_Aug | galileo | 4 | 0.000 | 0.000 | 0.291 | 3.239 | — | 4.000 | 11.487 | 1 |
 | OmniVLA-edge | corridor | 2 | 0.000 | 0.000 | 4.006 | 0.647 | 0.000 | 0.000 | 22.714 | 2 |
 | OmniVLA-edge | galileo | 4 | 0.500 | 0.470 | 2.383 | 0.909 | — | 4.000 | 16.935 | 2 |
-| OmniVLA-original | corridor | 0 | — | — | — | — | — | — | — | — |
+| OmniVLA-original | corridor | 1 | 0.000 | 0.000 | 4.237 | 1.953 | 0.000 | 0.000 | 152.467 | 1 |
 | OmniVLA-original | galileo | 0 | — | — | — | — | — | — | — | — |
 | AsyncVLA | corridor | 0 | — | — | — | — | — | — | — | — |
 | AsyncVLA | galileo | 0 | — | — | — | — | — | — | — | — |
