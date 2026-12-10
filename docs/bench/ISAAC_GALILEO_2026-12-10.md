@@ -1,18 +1,18 @@
 # usim Isaac 閉ループ計測 — corridor c01 / Galileo
 
-**seed 0 の一次比較（全モデル比較は未完了）**。ベースは RVLN `c5ab20baa65a51f9390886f5b60cb91ee8e60d8f`、usim `31b09acc00e65ae40d2cee7945d78621eac1593a`。件数 0 は未計測であり、失敗率 100% を意味しない。
+実測・採点済み 18 試行。**n=0 は未計測**であり、失敗率 100% を意味しない。
+RVLN の初回比較は `c5ab20baa65a51f9390886f5b60cb91ee8e60d8f` ベース、
+usim は `31b09acc00e65ae40d2cee7945d78621eac1593a`。
 
-## 結果
-
-NaVIDA、CMA、OmniVLA-edge は c01 と Galileo 4 件を各 1 回実行した（15/35 モデル×エピソード組、seed 0）。OmniVLA-edge は Galileo で 2/4 到達し、c01 は全 3 モデルで未到達だった。
+## モデル × シーンの結果
 
 | モデル | シーン | n | SR | SPL | 経路 m | 最終距離 m | 衝突/走行 | 生 contact/走行 | 推論 ms | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NaVIDA | corridor | 1 | 0.000 | 0.000 | 0.857 | 2.600 | 4.000 | 4.000 | 413.610 | 1 |
+| NaVIDA | corridor | 2 | 0.000 | 0.000 | 0.747 | 2.621 | 2.000 | 2.000 | 449.193 | 2 |
 | NaVIDA | galileo | 4 | 0.000 | 0.000 | 0.314 | 3.132 | — | 4.500 | 419.149 | 1 |
-| CMA_PM_DA_Aug | corridor | 1 | 0.000 | 0.000 | 0.758 | 1.956 | 0.000 | 0.000 | 41.057 | 1 |
+| CMA_PM_DA_Aug | corridor | 2 | 0.000 | 0.000 | 0.823 | 1.932 | 0.000 | 0.000 | 60.171 | 2 |
 | CMA_PM_DA_Aug | galileo | 4 | 0.000 | 0.000 | 0.291 | 3.239 | — | 4.000 | 11.487 | 1 |
-| OmniVLA-edge | corridor | 1 | 0.000 | 0.000 | 4.485 | 0.552 | 0.000 | 0.000 | 21.965 | 1 |
+| OmniVLA-edge | corridor | 2 | 0.000 | 0.000 | 4.006 | 0.647 | 0.000 | 0.000 | 22.714 | 2 |
 | OmniVLA-edge | galileo | 4 | 0.500 | 0.470 | 2.383 | 0.909 | — | 4.000 | 16.935 | 2 |
 | OmniVLA-original | corridor | 0 | — | — | — | — | — | — | — | — |
 | OmniVLA-original | galileo | 0 | — | — | — | — | — | — | — | — |
@@ -23,7 +23,10 @@ NaVIDA、CMA、OmniVLA-edge は c01 と Galileo 4 件を各 1 回実行した（
 | MoVLA Stage A | corridor | 0 | — | — | — | — | — | — | — | — |
 | MoVLA Stage A | galileo | 0 | — | — | — | — | — | — | — | — |
 
-モデル別チェックポイント、実行可否、タイムアウト理由、アクション数、各推論のレイテンシーは [summary.json](../../bench/results/isaac_galileo_2026-12-10/summary.json) を参照。MBRA は AsyncVLA/OmniVLA の依存コードであり、このリポジトリには独立した MBRA バックエンドはない。dummy と stub は接続検証用でモデル比較から除外。
+c01 は各モデル最大 n=3、Galileo は g01–g04 の各エピソード最大 n=3（シーン全体で n=12）。
+未完了・未起動は SR/SPL に算入しない。
+試行別のシード・アクション数・停止理由・推論 ms は
+[summary.json](../../bench/results/isaac_galileo_2026-12-10/summary.json) を参照。
 
 ## 条件と指標
 
@@ -37,21 +40,52 @@ NaVIDA、CMA、OmniVLA-edge は c01 と Galileo 4 件を各 1 回実行した（
 
 9月の [Gazebo 結果](../../bench/results/live_contacts_spl_2026-09-25.json) では c01 の SPL は AsyncVLA 0.977、OmniVLA-edge 0.971、NaVILA 0.944、OmniVLA-original・MoVLA・NaVIDA は 0。9月の [Isaac OmniVLA-edge](../../bench/results/isaac_omnivla_edge_c01_2026-09-29/slurm-2977.json) は Slurm 2977 でタイムアウト、経路 1.139 m、最終距離 1.312 m、接触 0。エピソードの指示とゴールは同じだが、カメラ・速度制限・制御周期・停止判定は異なり、差をモデル性能の変化とは解釈できない。
 
-## 実測と制約
 
-- シミュレータ: NaVIDA Slurm 7514–7518、CMA 7519–7523、OmniVLA-edge 7524–7528。ローダー: 7507（NaVIDA、CMA step `.0`、OmniVLA-edge step `.1`）、継続枠 7529。スコア表の n と JSON の `valid_run` が実測件数であり、ジョブの投入は実行済みを意味しない。比較は seed 0 のみ。
-- 7508 の起動エラーは `TypeError: SimulationConfig.__init__() got an unexpected keyword argument 'contact_out'`。7509 はシミュレータの駆動許可なしで `driven_steps=0`。これらと再投入前の 7510–7513 は集計外。7514 の c01 は同じ NaVIDA ワーカーを再利用したため、7509 の同一指示の履歴が初期条件に残った可能性がある（独立した再現試験ではない）。
-- g01 の実測フレームで左の紫コンテナ、右の緑ラベル木製パレット、奥の黒いシャッターを確認。g03 は正面の白い車輪付き機体を確認。Galileo の一部に粒状ノイズ・霞がある。c01 の Isaac 画像では赤マーカーは見えるが、黒い背景で通路の壁の手がかりが弱く、9月の Gazebo 画像と同条件ではない。
-- `statx: No such file or directory` だった 9 月の重みのうち NaVILA / AsyncVLA / OmniVLA-original は Hugging Face でダウンロード容量のみ確認（17.0 / 16.6 / 16.0 GB）。実ダウンロード・モデルの初期化・16 GB GPU の OOM 再現は未実施。MoVLA は記録済み Stage A と別の試験重みを混同しない。
-- OmniVLA-edge の計測は RVLN の `WaypointPD` にメートル単位の予測列を渡し、速度を 0.2 m/s、角速度を 0.45 rad/s 以下に制限する。0.5 シミュレーション秒の制御区間ごとに再推論する。モデルに停止トークンがないため、ゴール半径到達で評価器が打ち切る。NaVIDA/CMA のモデル停止とは別の停止条件になる。
+## チェックポイントと実行可否
+
+| モデル | 重みの出典・固定 revision | ライセンス | 状態 |
+| --- | --- | --- | --- |
+| NaVIDA | [waynechu/NaVIDA](https://huggingface.co/waynechu/NaVIDA/tree/cd8a707a3713c8243355467808579752ef958488) `cd8a707a3713c8243355467808579752ef958488`（両 shard の SHA-256 照合） | Apache-2.0 | 閉ループ確認 |
+| CMA | [VLN-CE 公開重み](https://github.com/jacobkrantz/VLN-CE/blob/master/vlnce_baselines/config/r2r_baselines/README.md#pretrained-models) `sha256:06278fdbb52ad8c453b404dacb079fb353252056314b1c567a381df77e6827a3` | コード MIT、重み個別表記未確認 | 閉ループ確認 |
+| OmniVLA-edge | [NHirose/omnivla-edge](https://huggingface.co/NHirose/omnivla-edge/tree/b1361b7e24f101edea795a98b00a826b61a97394) `b1361b7e24f101edea795a98b00a826b61a97394`（重みの SHA-256 照合） | MIT | 閉ループ確認 |
+| AsyncVLA | [NHirose/AsyncVLA_release](https://huggingface.co/NHirose/AsyncVLA_release/tree/de7a16cbbad8865a839cb34fde067d656f4f4b44) `de7a16cbbad8865a839cb34fde067d656f4f4b44` | HF は MIT、基盤は Llama 2 Community License | ダウンロード完了、閉ループ未計測 |
+| OmniVLA-original | [NHirose/omnivla-original](https://huggingface.co/NHirose/omnivla-original/tree/e36a84d4923c041149d441f93f3bdb7092bb5f07) `e36a84d4923c041149d441f93f3bdb7092bb5f07` | HF は MIT、基盤は Llama 2 Community License | ダウンロード完了、閉ループ未計測 |
+| NaVILA | [a8cheng/navila-llama3-8b-8f](https://huggingface.co/a8cheng/navila-llama3-8b-8f/tree/b2294e96581454468d6b94f38201f4f965ef48b7) `b2294e96581454468d6b94f38201f4f965ef48b7` | HF の重みに個別表記なし、基盤は Meta Llama 3 Community License、コードのみ Apache-2.0 | ダウンロード完了、閉ループ未計測 |
+| MoVLA Stage A | MoVLA submodule `0708ce756947759778bc8ac5151983e147326001`、対象は LFM `stage_a_v9b/checkpoint.pt` | 重み不明 | 未発見・実行不可 |
+
+3 件の公式スナップショットは `/mnt/workspace/nop/models/` 配下に保存し、固定 revision の `hf download --dry-run` で欠落 0 を確認した。MBRA は依存コードであり、独立ポリシーではない。MoVLA は旧パス・移行先・作業領域・対象 NAS・作業履歴を検索。対象候補の `statx: No such file or directory` を確認した。10 月の Qwen3-VL 重みは数ステップのスモークで、RVLN の LFM Stage A アダプタと同一ではないため代用していない。
+
+## 反復と制約
+
+- 初回 seed 0: Isaac 7514–7528、ワーカー 7507/7529。7514 の c01 だけは、7509 の同一指示の履歴が初期条件に残った可能性がある。
+- CMA の c01 seed 1（7532）は `TimeoutError('primitive motion deadline or stale ground-truth pose')` で exit 1。走行計測は保存されたため、有効なタイムアウト試行として算入。ノードのジョブ終了ステータスと成功率は別指標。
+- 反復 seed 1/2: Isaac 7531–7560（pve2ubuntu / RTX 5070 Ti）、ワーカー 7530（pve4ubuntu / RTX 4080）。投入済みでも収録未完了なら採点外。各エピソードの実測 seed は JSON の `scored_episode_seeds` を参照。
+- NaVIDA は seed がサンプリングを制御する。CMA と OmniVLA-edge は決定的ポリシーで、seed 1/2 は同一の初期条件からシミュレータを再実行する（観測・物理のばらつきはあり得る）。
+- OmniVLA-edge は `WaypointPD` にメートル単位の予測列を渡す。0.5 sim 秒ごとに再推論し、速度 0.2 m/s、角速度 0.45 rad/s 以下。停止トークンがないためゴール半径到達で評価器が打ち切る。
+- pve1 は `Gres=gpu:2`（機種指定なし）で、既存 `vi-fix-*` を優先。5090 指定相当の実機種チェックを行う Slurm 7561–7563 と、16 GB での非量子化スモーク 7564–7566 を投入。スモークは閉ループの試行数に含めない。現行 RVLN アダプタの 8/4 bit は未対応で、量子化による代用なし。
+
+## NaVIDA first-action probes
+
+| 保存画像 | 初手が前進 | 試行数 |
+| --- | ---: | ---: |
+| RaspiCat 実写 | 0 | 10 |
+| 高さ 50 cm のスマホ実写 | 10 | 10 |
+| Galileo の通路・色補正・clean-view | 0 | 180 |
+
+Galileo の内訳は通路 30 回、色補正 60 回、clean-view 90 回。画像は再利用しており、
+180 個の独立した場面ではない。停止・後続動作は別で、初手の採点から高さだけの効果や
+閉ループ成功率は推定できない。実機制御は行っていない。
 
 ## 再現と成果物
 
-公開リポジトリまたは権限のあるチェックポイントをステージしてから、`bench/scripts/isaac_model_worker.py` をモデルの Slurm GPU 割当内、`bench/scripts/run_isaac_closed_loop.py` を別の Isaac Slurm GPU 割当内の隔離コンテナで起動する。両者の間は専用ディレクトリの PNG/JSON と CMA の生 depth フレームだけを共有する。Isaac の provider は pin した `usim-isaacsim` をインストールする。準備と URDF は [ISAAC.md](../../bench/ISAAC.md) を参照。
-
-[実測軌跡ビューア（地図画像なし）](isaac_galileo_viewer.html)。地図付き HTML を生成するには:
-`bench/scripts/build_isaac_viewer.py --runs RUNS --episodes bench/episodes/pilot.json bench/episodes/galileo.json --map galileo DATA/occupancy_map.yaml --out viewer.html`。生成時に `--map` を省略すると、占有画像を同梱せずに実測姿勢を表示する。ログ・軌跡・代表フレーム・地図付きビューアは作業 sandbox `/workspace/rvln-bench-galileo-20261210/` に保存。データセットおよびレンダーは Git に含めない。
+[実測軌跡ビューア（地図なし）](isaac_galileo_viewer.html)。
+`bench/scripts/isaac_model_worker.py` をモデル用 Slurm GPU 割当内で起動し、別の GPU 割当内の
+隔離 Isaac コンテナで `bench/scripts/run_isaac_closed_loop.py` を実行する。
+通信は専用ディレクトリ内の PNG/JSON と CMA 用の深度フレームのみ。
+[ISAAC.md](../../bench/ISAAC.md) を参照。実機・共有 ROS グラフには接続していない。
 
 ## Attribution
 
-NVIDIA, [PhysicalAI-Robotics-NuRec](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-NuRec), `nova_carter-galileo`, revision `eadf6816a63fd5b2a66cc1066b5369b6bd44ae06`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。元データは未変更。エピソード・地図上の経路計算・Isaac のレンダーは今回作成した派生物。
+NVIDIA, [PhysicalAI-Robotics-NuRec](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-NuRec),
+`nova_carter-galileo`, revision `eadf6816a63fd5b2a66cc1066b5369b6bd44ae06`,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。元データは未変更。重み、元データ、レンダーは Git に含めない。

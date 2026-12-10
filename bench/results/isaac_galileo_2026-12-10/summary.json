@@ -4,65 +4,86 @@
     "navida": {
       "label": "NaVIDA",
       "modality": "言語 + RGB",
+      "source": "https://huggingface.co/waynechu/NaVIDA",
+      "revision": "cd8a707a3713c8243355467808579752ef958488",
+      "license": "Apache-2.0 (HF)",
       "checkpoint": "/mnt/workspace/nop/lab/rlvln/models/NaVIDA",
-      "status": "GPU ロードと閉ループ確認"
+      "status": "GPU ロードと閉ループ確認（確率的、seed ごとにサンプリング）"
     },
     "cma": {
       "label": "CMA_PM_DA_Aug",
       "modality": "言語 + RGB-D",
+      "source": "https://github.com/jacobkrantz/VLN-CE/blob/master/vlnce_baselines/config/r2r_baselines/README.md#pretrained-models",
+      "revision": "sha256:06278fdbb52ad8c453b404dacb079fb353252056314b1c567a381df77e6827a3",
+      "license": "配布コード MIT、チェックポイント個別表記未確認",
       "checkpoint": "/mnt/workspace/nop/lab/rvln/bench/runs/datasets/cma_pm_da_aug.pth",
-      "status": "GPU ロードと c01 / Galileo の閉ループ確認"
+      "status": "GPU ロードと閉ループ確認（決定的ポリシー、同一条件でシミュレータを再実行）"
     },
     "omnivla_edge": {
       "label": "OmniVLA-edge",
       "modality": "言語 + RGB（画像/姿勢ゴールにも対応）",
+      "source": "https://huggingface.co/NHirose/omnivla-edge",
+      "revision": "b1361b7e24f101edea795a98b00a826b61a97394",
+      "license": "MIT (HF)",
       "checkpoint": "/mnt/workspace/nop/lab/rvln/bench/runs/datasets/omnivla-edge/omnivla-edge.pth",
-      "status": "GPU ロードと c01 / Galileo の閉ループ確認"
+      "status": "GPU ロードと閉ループ確認（決定的ポリシー、同一条件でシミュレータを再実行）"
     },
     "omnivla": {
       "label": "OmniVLA-original",
-      "modality": "言語を選択可能。画像/姿勢にも対応",
-      "checkpoint": "/mnt/workspace/nop/hf_cache/hub/models--NHirose--omnivla-original/snapshots/e36a84d4923c041149d441f93f3bdb7092bb5f07",
-      "status": "記録済みの重みパスなし（statx: No such file or directory）。HF dry-run 16.0 GB、未取得・未起動。OOM 未検証"
+      "modality": "言語 / 画像 / 姿勢",
+      "source": "https://huggingface.co/NHirose/omnivla-original",
+      "revision": "e36a84d4923c041149d441f93f3bdb7092bb5f07",
+      "license": "MIT (HF) / Llama 2 Community License (基盤)",
+      "checkpoint": "/mnt/workspace/nop/models/omnivla-original",
+      "status": "固定 revision を取得・同 revision の dry-run で欠落 0。閉ループ未実行"
     },
     "asyncvla": {
       "label": "AsyncVLA",
-      "modality": "言語を選択可能。画像/姿勢にも対応",
-      "checkpoint": "/mnt/workspace/nop/raspicat_vla/models/AsyncVLA_release",
-      "status": "記録済みの重みパスなし（statx: No such file or directory）。HF dry-run 16.6 GB、未取得・未起動。OOM 未検証"
+      "modality": "言語 / 画像 / 姿勢",
+      "source": "https://huggingface.co/NHirose/AsyncVLA_release",
+      "revision": "de7a16cbbad8865a839cb34fde067d656f4f4b44",
+      "license": "MIT (HF) / Llama 2 Community License (基盤)",
+      "checkpoint": "/mnt/workspace/nop/models/AsyncVLA_release",
+      "status": "固定 revision を取得・同 revision の dry-run で欠落 0。閉ループ未実行"
     },
     "navila": {
       "label": "NaVILA",
       "modality": "言語 + RGB",
-      "checkpoint": "/mnt/workspace/nop/raspicat_vla/models/navila-llama3-8b-8f",
-      "status": "記録済みの重みパスなし（statx: No such file or directory）。HF dry-run 17.0 GB、未取得・未起動。OOM 未検証"
+      "source": "https://huggingface.co/a8cheng/navila-llama3-8b-8f",
+      "revision": "b2294e96581454468d6b94f38201f4f965ef48b7",
+      "license": "重みの HF 表記なし / Meta Llama 3 Community License (基盤) / Apache-2.0 (コードのみ)",
+      "checkpoint": "/mnt/workspace/nop/models/navila-llama3-8b-8f",
+      "status": "固定 revision を取得・同 revision の dry-run で欠落 0。閉ループ未実行"
     },
     "movla": {
       "label": "MoVLA Stage A",
       "modality": "言語 + RGB + 運動履歴",
+      "source": "外部 MoVLA submodule + 9 月ローカル学習成果物",
+      "revision": null,
+      "license": null,
       "checkpoint": "/mnt/workspace/nop/vla/runs/stage_a_v9b/checkpoint.pt",
-      "status": "9月比較に使ったチェックポイントなし。別の10月試験重みは代用せず"
+      "status": "指定の LFM Stage A 学習済み重みが検索範囲にない（statx: No such file or directory）。Qwen3-VL の短時間試験重みは代用しない"
     },
     "mbra": {
       "label": "MBRA",
       "modality": "対象外",
       "checkpoint": null,
-      "status": "AsyncVLA/OmniVLA が使う prismatic 実装。RVLN に独立ポリシーとしての登録・チェックポイントなし"
+      "status": "AsyncVLA/OmniVLA の依存コード。RVLN の独立した評価ポリシーではない"
     }
   },
   "groups": [
     {
       "model": "navida",
       "scene": "corridor",
-      "n_runs": 1,
+      "n_runs": 2,
       "success_rate": 0,
       "spl": 0.0,
-      "mean_path_length_m": 0.8569698322323699,
-      "mean_final_distance_m": 2.6003495111985555,
-      "mean_obstacle_collisions": 4,
-      "mean_raw_contact_onsets": 4,
-      "mean_inference_ms": 413.610322422094,
-      "n_timeouts": 1
+      "mean_path_length_m": 0.746904190402639,
+      "mean_final_distance_m": 2.6209255800583886,
+      "mean_obstacle_collisions": 2,
+      "mean_raw_contact_onsets": 2,
+      "mean_inference_ms": 449.192545243672,
+      "n_timeouts": 2
     },
     {
       "model": "navida",
@@ -80,15 +101,15 @@
     {
       "model": "cma",
       "scene": "corridor",
-      "n_runs": 1,
+      "n_runs": 2,
       "success_rate": 0,
       "spl": 0.0,
-      "mean_path_length_m": 0.7580545995374715,
-      "mean_final_distance_m": 1.955534512274412,
+      "mean_path_length_m": 0.8230115518270849,
+      "mean_final_distance_m": 1.9319489805762555,
       "mean_obstacle_collisions": 0,
       "mean_raw_contact_onsets": 0,
-      "mean_inference_ms": 41.057217141820324,
-      "n_timeouts": 1
+      "mean_inference_ms": 60.1706779251496,
+      "n_timeouts": 2
     },
     {
       "model": "cma",
@@ -106,15 +127,15 @@
     {
       "model": "omnivla_edge",
       "scene": "corridor",
-      "n_runs": 1,
+      "n_runs": 2,
       "success_rate": 0,
       "spl": 0.0,
-      "mean_path_length_m": 4.485155539940512,
-      "mean_final_distance_m": 0.5521972519153803,
+      "mean_path_length_m": 4.005848643702393,
+      "mean_final_distance_m": 0.6465936939280221,
       "mean_obstacle_collisions": 0,
       "mean_raw_contact_onsets": 0,
-      "mean_inference_ms": 21.964554123293894,
-      "n_timeouts": 1
+      "mean_inference_ms": 22.71436420934541,
+      "n_timeouts": 2
     },
     {
       "model": "omnivla_edge",
@@ -268,6 +289,49 @@
         2.9896540869588795
       ],
       "slurm_job_id": 7519,
+      "model": "cma",
+      "scene": "corridor",
+      "contact_onsets": 0,
+      "contact_obstacles": [
+        "left_wall",
+        "red_marker",
+        "right_wall"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": 0,
+      "container_exit": 1,
+      "valid_run": true
+    },
+    {
+      "episode": "c01",
+      "seed": 1,
+      "success": false,
+      "spl": 0.0,
+      "path_length_m": 0.8879685041166981,
+      "final_distance_m": 1.908363448878099,
+      "steps": 6,
+      "latencies_ms": [
+        500.2162759192288,
+        6.5256948582828045,
+        6.587245035916567,
+        6.5866089425981045,
+        6.530240876600146,
+        6.599148968234658
+      ],
+      "stop_reason": "timeout",
+      "timeout": true,
+      "error": "TimeoutError('primitive motion deadline or stale ground-truth pose')",
+      "start_xyyaw": [
+        -0.0039002499543130398,
+        4.780924064107239e-05,
+        0.001303049020954157
+      ],
+      "final_xyyaw": [
+        0.4649277925491333,
+        -0.29724371433258057,
+        -2.769170967475284
+      ],
+      "slurm_job_id": 7532,
       "model": "cma",
       "scene": "corridor",
       "contact_onsets": 0,
@@ -547,6 +611,60 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 4,
       "container_exit": 1,
+      "valid_run": true
+    },
+    {
+      "episode": "c01",
+      "seed": 1,
+      "success": false,
+      "spl": 0.0,
+      "path_length_m": 0.6368385485729081,
+      "final_distance_m": 2.641501648918222,
+      "steps": 17,
+      "latencies_ms": [
+        1236.1650129314512,
+        320.79155603423715,
+        349.39667698927224,
+        353.677858132869,
+        371.7302130535245,
+        395.3262709546834,
+        396.87311998568475,
+        456.74355095252395,
+        446.12128799781203,
+        457.15499110519886,
+        457.4225840624422,
+        453.9727820083499,
+        444.69676120206714,
+        467.4849258735776,
+        474.0929820109159,
+        472.9312069248408,
+        473.0959399603307
+      ],
+      "stop_reason": "timeout",
+      "timeout": true,
+      "error": null,
+      "start_xyyaw": [
+        -0.003897269256412983,
+        4.780905510415323e-05,
+        0.0012968567005518185
+      ],
+      "final_xyyaw": [
+        -0.2897615134716034,
+        -0.09586507827043533,
+        3.096101429637962
+      ],
+      "slurm_job_id": 7531,
+      "model": "navida",
+      "scene": "corridor",
+      "contact_onsets": 0,
+      "contact_obstacles": [
+        "left_wall",
+        "red_marker",
+        "right_wall"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": 0,
+      "container_exit": 0,
       "valid_run": true
     },
     {
@@ -868,6 +986,90 @@
       "valid_run": true
     },
     {
+      "episode": "c01",
+      "seed": 1,
+      "success": false,
+      "spl": 0.0,
+      "path_length_m": 3.526541747464274,
+      "final_distance_m": 0.740990135940664,
+      "steps": 47,
+      "latencies_ms": [
+        304.828227031976,
+        14.146588975563645,
+        13.400272000581026,
+        13.319629011675715,
+        13.60308495350182,
+        13.817019993439317,
+        18.162572057917714,
+        18.016539979726076,
+        18.055951921269298,
+        18.01052992232144,
+        18.072123872116208,
+        17.976882867515087,
+        18.088544951751828,
+        17.990476917475462,
+        18.08352000080049,
+        18.404548056423664,
+        18.11033207923174,
+        18.044020980596542,
+        17.988890875130892,
+        18.171556061133742,
+        18.026066944003105,
+        18.07725988328457,
+        18.015570007264614,
+        17.950783018022776,
+        18.03006906993687,
+        17.948583932593465,
+        18.103421898558736,
+        18.19105399772525,
+        18.110892036929727,
+        18.037090077996254,
+        18.071002094075084,
+        17.962157959118485,
+        18.083804054185748,
+        18.127434188500047,
+        17.98285311087966,
+        18.197278957813978,
+        18.135966965928674,
+        18.376732943579555,
+        18.26018188148737,
+        18.47525197081268,
+        18.45505996607244,
+        18.101897090673447,
+        18.43198691494763,
+        18.207981949672103,
+        18.32519192248583,
+        18.148201052099466,
+        18.18768703378737
+      ],
+      "stop_reason": "timeout",
+      "timeout": true,
+      "error": null,
+      "start_xyyaw": [
+        -0.003872777335345745,
+        4.782612813869491e-05,
+        0.001298928070884965
+      ],
+      "final_xyyaw": [
+        1.6526457071304321,
+        0.25052618980407715,
+        0.0036883587827272668
+      ],
+      "slurm_job_id": 7533,
+      "model": "omnivla_edge",
+      "scene": "corridor",
+      "contact_onsets": 0,
+      "contact_obstacles": [
+        "left_wall",
+        "red_marker",
+        "right_wall"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": 0,
+      "container_exit": 0,
+      "valid_run": true
+    },
+    {
       "episode": "g01",
       "seed": 0,
       "success": true,
@@ -1108,6 +1310,107 @@
       "obstacle_collisions": null,
       "container_exit": 0,
       "valid_run": true
+    }
+  ],
+  "scored_episode_seeds": {
+    "navida": {
+      "c01": [
+        0,
+        1
+      ],
+      "g01": [
+        0
+      ],
+      "g02": [
+        0
+      ],
+      "g03": [
+        0
+      ],
+      "g04": [
+        0
+      ]
+    },
+    "cma": {
+      "c01": [
+        0,
+        1
+      ],
+      "g01": [
+        0
+      ],
+      "g02": [
+        0
+      ],
+      "g03": [
+        0
+      ],
+      "g04": [
+        0
+      ]
+    },
+    "omnivla_edge": {
+      "c01": [
+        0,
+        1
+      ],
+      "g01": [
+        0
+      ],
+      "g02": [
+        0
+      ],
+      "g03": [
+        0
+      ],
+      "g04": [
+        0
+      ]
+    },
+    "omnivla": {
+      "c01": [],
+      "g01": [],
+      "g02": [],
+      "g03": [],
+      "g04": []
+    },
+    "asyncvla": {
+      "c01": [],
+      "g01": [],
+      "g02": [],
+      "g03": [],
+      "g04": []
+    },
+    "navila": {
+      "c01": [],
+      "g01": [],
+      "g02": [],
+      "g03": [],
+      "g04": []
+    },
+    "movla": {
+      "c01": [],
+      "g01": [],
+      "g02": [],
+      "g03": [],
+      "g04": []
+    }
+  },
+  "first_action_probes": [
+    {
+      "input": "保存済み RaspiCat 実写",
+      "forward": 0,
+      "n": 10
+    },
+    {
+      "input": "高さ50 cmのスマホ実写",
+      "forward": 10,
+      "n": 10
+    },
+    {
+      "input": "Galileo aisle / 色補正 / clean-view",
+      "forward": 0,
+      "n": 180
     }
   ]
 }
