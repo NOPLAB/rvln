@@ -30,7 +30,7 @@ exec docker run --rm --runtime=runc "${network_args[@]}" "${name_args[@]}" \
   --mount type=bind,source=/home/nop/.local/bin/uv,target=/usr/local/bin/uv,readonly \
   --workdir="$shared/bench" \
   -e RVLN_BENCH_ROOT="$shared/bench" \
-  -e PYTHONPATH="$shared/bench/src:$shared/external/usim/src" \
+  -e PYTHONPATH="$shared/bench/src:$shared/external/usim/src:$shared/external/usim/packages/isaacsim/src" \
   -e HOME="$runtime/home" \
   -e USER=nop -e LOGNAME=nop \
   -e XDG_CACHE_HOME="$runtime/cache" \

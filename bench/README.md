@@ -11,10 +11,10 @@ camera and action adapter stays in `isaac_r2r` because it implements the
 evaluation protocol rather than a ROS-driven robot.
 
 The package stays `rvln-bench`, with its own `rvln_bench.plugins` discovery.
-`bench/pyproject.toml` installs usim editable from the `external/usim`
-submodule (`git submodule update --init external/usim`). For source-only CPU
-checks on Windows, the existing `bench/.venv/Scripts/python.exe` also works with
-`PYTHONPATH=<rvln>/bench/src;<rvln>/external/usim/src`.
+`bench/pyproject.toml` installs `usim` and its separate `usim-isaacsim` provider
+from `external/usim` (`git submodule update --init external/usim`). From `bench/`,
+run `uv sync --locked` and `uv run --locked pytest` for CPU checks. A source-only
+`PYTHONPATH` is not sufficient for provider entry point discovery.
 Benchmark resources use `RVLN_BENCH_ROOT` (default: this checkout's `bench/`),
 never `USIM_ROOT`. Installed wheels require `RVLN_BENCH_ROOT`. See
 [ISAAC.md](ISAAC.md) for setup,

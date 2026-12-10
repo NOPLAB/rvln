@@ -35,7 +35,7 @@ def test_rvln_dispatches_typed_configuration_to_generic_port(tmp_path):
         ]
     )
 
-    with patch("usim.ports.isaac.runner.run") as execute:
+    with patch("usim_isaacsim.runner.run") as execute:
         args.handler(args)
     execute.assert_called_once()
     configuration, port = execute.call_args.args
@@ -75,7 +75,7 @@ def test_rvln_passive_physics_dispatches_without_ros_or_camera(tmp_path):
         ]
     )
 
-    with patch("usim.ports.isaac.runner.run") as execute:
+    with patch("usim_isaacsim.runner.run") as execute:
         args.handler(args)
 
     configuration, port = execute.call_args.args
@@ -96,7 +96,7 @@ def test_rvln_rejects_invalid_configuration_before_engine_execution(option, valu
         ["rvln", "--world", "room.usd", "--robot-urdf", "robot.urdf", option, value]
     )
 
-    with patch("usim.ports.isaac.runner.run") as execute:
+    with patch("usim_isaacsim.runner.run") as execute:
         with pytest.raises(ValueError):
             args.handler(args)
 
@@ -115,3 +115,15 @@ def test_plugin_discovery_uses_benchmark_group_without_usim_metadata():
     discovery.assert_called_once_with(group="rvln_bench.plugins")
     args = parser.parse_args(["rvln", "--world", "room.usd", "--robot-urdf", "robot.urdf"])
     assert args.robot_name == "raspicat"
+
+
+def test_rvln_defaults_match_the_prepared_raspicat():
+    from isaac_rvln.robot import CAMERA_OFFSET_M, WHEEL_RADIUS_M, WHEEL_SEPARATION_M
+
+    args = build_parser([register]).parse_args(
+        ["rvln", "--world", "room.usd", "--robot-urdf", "raspicat.urdf"]
+    )
+    assert args.backend == "isaacsim"
+    assert args.wheel_radius == WHEEL_RADIUS_M
+    assert args.wheel_separation == WHEEL_SEPARATION_M
+    assert args.camera_offset == CAMERA_OFFSET_M

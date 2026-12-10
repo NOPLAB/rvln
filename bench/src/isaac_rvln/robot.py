@@ -8,6 +8,7 @@ from pathlib import Path
 
 WHEEL_RADIUS_M = 0.0762
 WHEEL_SEPARATION_M = 0.27918
+CAMERA_OFFSET_M = (0.1, 0.0, 0.1433)
 
 
 def _child(parent, tag: str, **attributes):
