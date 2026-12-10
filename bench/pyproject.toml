@@ -3,10 +3,11 @@ name = "rvln-bench"
 version = "0.1.0"
 description = "Isaac Sim evaluation for R2R-CE and the RVLN ROS stack"
 requires-python = ">=3.12,<3.13"
-dependencies = ["usim"]
+dependencies = ["usim", "usim-isaacsim"]
 
 [tool.uv.sources]
 usim = { path = "../external/usim", editable = true }
+usim-isaacsim = { path = "../external/usim/packages/isaacsim", editable = true }
 
 [project.scripts]
 rvln-bench = "bench.cli:main"
@@ -38,7 +39,7 @@ omnivla-edge-inference = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=9.1,<10"]
+dev = ["pytest>=9.1,<10", "numpy>=1.26,<3", "pillow>=12.1.1,<13"]
 
 [tool.uv]
 extra-index-url = ["https://pypi.nvidia.com"]

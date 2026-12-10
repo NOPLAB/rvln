@@ -3,6 +3,7 @@
 #SBATCH --partition=main
 #SBATCH --nodelist=pve2ubuntu
 #SBATCH --gres=gpu:1
+#SBATCH --exclude=mechanigaharakizashi
 #SBATCH --time=00:04:00
 #SBATCH --output=/mnt/workspace/nop/rvln/bench/runs/validation/live_isaac_slurm-%j.log
 

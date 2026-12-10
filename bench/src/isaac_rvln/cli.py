@@ -5,11 +5,13 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from isaac_rvln.robot import CAMERA_OFFSET_M, WHEEL_RADIUS_M, WHEEL_SEPARATION_M
+
 
 RVLN_DEFAULTS = {
-    "wheel_radius": 0.0762,
-    "wheel_separation": 0.27918,
-    "camera_offset": (0.1, 0.0, 0.1433),
+    "wheel_radius": WHEEL_RADIUS_M,
+    "wheel_separation": WHEEL_SEPARATION_M,
+    "camera_offset": CAMERA_OFFSET_M,
     "robot_name": "raspicat",
     "robot_prim_path": "/World/Raspicat",
     "camera_prim_path": "/World/RVLN_Camera",
@@ -25,10 +27,10 @@ def prepare(args) -> dict:
 
 def register(commands: argparse._SubParsersAction) -> None:
     rvln = commands.add_parser("rvln", help="run the Isaac ROS 2 robot bridge")
-    from usim.ports.isaac.cli import add_arguments, register_world, run
+    from usim.runtime_cli import add_arguments, register_world, run
 
     add_arguments(rvln, defaults=RVLN_DEFAULTS)
-    rvln.set_defaults(handler=run, backend="isaac")
+    rvln.set_defaults(handler=run, backend="isaacsim")
     register_world(commands)
 
     robot = commands.add_parser("prepare-robot", help="prepare the pinned Raspicat URDF")

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from usim.ports.isaac.cli import register as mobile_register
+from usim.runtime_cli import register as mobile_register
 from isaac_rvln.cli import register as rvln_register
 from unittest.mock import patch
 
@@ -102,7 +102,7 @@ sys.meta_path.insert(0, Guard())
         return child
 
     def test_help_and_batch_import_without_execution_dependencies(self):
-        self._isolated("import usim.bridges.ros2; import usim.ports.isaac")
+        self._isolated("import usim.bridges.ros2; import usim_isaacsim")
         self._isolated("import isaac_r2r.batch; assert 'isaac_r2r.run' not in sys.modules")
         self._isolated(
             "import runpy; sys.argv=['live_episode', '--help']; "
@@ -110,14 +110,14 @@ sys.meta_path.insert(0, Guard())
         )
         self._isolated(
             "from bench.cli import build_parser; "
-            "from usim.ports.isaac.cli import register; "
+            "from usim.runtime_cli import register; "
             "build_parser([register]).parse_args(['simulate', '--help'])"
         )
 
     def test_all_registrars_and_offline_commands_without_optional_packages(self):
         setup = (
             "from bench.cli import build_parser; "
-            "from usim.ports.isaac.cli import register as mobile; "
+            "from usim.runtime_cli import register as mobile; "
             "from isaac_rvln.cli import register as rvln; "
             "from isaac_r2r.cli import register as r2r; "
             "parser=build_parser([mobile, rvln, r2r]); "
@@ -218,8 +218,9 @@ sys.meta_path.insert(0, Guard())
 
 class LibraryPortTest(unittest.TestCase):
     def test_typed_configuration_and_standalone_dispatch(self):
-        from usim.ports.isaac import IsaacSimulator, SimulationConfig, simulate
-        from usim.ports.isaac.contacts import ObstacleContactLog
+        from usim import SimulationConfig
+        from usim_isaacsim import IsaacSimulator
+        from usim_isaacsim.contacts import ObstacleContactLog
 
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -229,12 +230,12 @@ class LibraryPortTest(unittest.TestCase):
             configuration = SimulationConfig(
                 world=world, robot_urdf=robot, ros=None, camera_enabled=False
             )
-            with patch("usim.ports.isaac.runner.run") as execute:
-                simulate(configuration)
+            with patch("usim_isaacsim.runner.run") as execute:
+                IsaacSimulator().run(configuration)
                 self.assertIs(execute.call_args.args[0], configuration)
                 self.assertIsNone(execute.call_args.kwargs["stop"])
             with self.assertRaises(ValueError):
-                simulate(replace(configuration, wheel_radius=0))
+                IsaacSimulator().run(replace(configuration, wheel_radius=0))
             with self.assertRaises(ValueError):
                 IsaacSimulator(robot_prim_path="/World/Environment/Robot")
             contacts = ObstacleContactLog(

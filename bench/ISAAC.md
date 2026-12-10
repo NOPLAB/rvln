@@ -11,13 +11,15 @@ ROS-driven robot lifecycle.
 Raspicat and delegates SDF conversion to usim. RVLN owns the three pilot worlds. New Isaac commands enter
 through `rvln-bench`; the historical Gazebo tools remain Python modules under
 `bench/src/bench/legacy_gazebo`.
-The `rvln` command directly registers usim's execution handler with Raspicat
-defaults; usim owns configuration validation, ROS loading, contacts and cleanup.
+The `rvln` command registers `usim.runtime_cli` with RVLN-owned Raspicat
+geometry and D435 defaults and selects the installed `isaacsim` runner. Supply
+a prepared `--robot-urdf` from `rvln-bench prepare-robot`; usim does not bundle
+robot descriptions or meshes. usim owns validation, ROS, contacts and cleanup.
 
 Benchmark resources resolve under `RVLN_BENCH_ROOT`, defaulting to this source
-checkout's `bench/`. They never resolve through `USIM_ROOT`. For source-only CPU
-checks, the existing benchmark interpreter also works with
-`PYTHONPATH=<rvln>/bench/src;<rvln>/external/usim/src` on Windows (`:` on Linux). The RVLN plugin host is `bench.cli`.
+checkout's `bench/`. They never resolve through `USIM_ROOT`. Install the
+packages even for CPU-only checks: the `isaacsim` runner is discovered through
+`usim-isaacsim` distribution metadata. The RVLN plugin host is `bench.cli`.
 
 ## Install
 
@@ -27,12 +29,11 @@ From the repository root:
 ```bash
 cd bench
 # Requires the usim submodule: git submodule update --init external/usim
-uv lock
-uv sync --extra isaac --group dev --frozen
-uv run --extra isaac rvln-bench --help
+uv sync --extra isaac --locked
+uv run --extra isaac --locked rvln-bench --help
 ```
 
-For standalone USD conversion, run `uv sync --extra usd`. Switching between
+For standalone USD conversion and CPU tests with USD support, run `uv sync --extra usd`. Switching between
 `usd` and `isaac` extras updates the same `.venv`; they require incompatible
 NumPy versions, so sync the desired extra again before running its commands.
 
@@ -310,7 +311,7 @@ library mounts, and a node-local Python 3.12 environment prepared on
 two-episode GPU check from `pve1ubuntu`:
 
 ```bash
-srun -p main -w pve2ubuntu --gres=gpu:1 --time=00:15:00 \
+srun -p main -w pve2ubuntu --gres=gpu:1 --exclude=mechanigaharakizashi --time=00:15:00 \
   bash /mnt/workspace/nop/rvln/bench/scripts/isaac6_container.sh \
   /bin/bash /mnt/workspace/nop/rvln/bench/scripts/isaac6_xvfb.sh \
   /var/tmp/rvln-isaac6-container/venv/bin/python \
@@ -318,7 +319,10 @@ srun -p main -w pve2ubuntu --gres=gpu:1 --time=00:15:00 \
 ```
 
 The container launcher is specific to those mounted paths and the prepared
-node-local image. The project, USD, and result files stay on shared storage.
+node-local image. After changing the usim pin, refresh the container venv from
+the current checkout with `isaac6_container.sh /usr/local/bin/uv sync --locked
+--extra isaac` so both benchmark and engine entry point metadata are installed.
+The project, USD, and result files stay on shared storage.
 
 On the tested Slurm RTX 5070 Ti node, the renderer did not advance in Kit's
 `--headless` mode, even with Vulkan available. An Ubuntu 22.04 container with
