@@ -1,8 +1,10 @@
 # usim Isaac 閉ループ計測 — corridor c01 / Galileo
 
-**速報（全モデル比較は未完了）**。ベースは RVLN `c5ab20baa65a51f9390886f5b60cb91ee8e60d8f`、usim `31b09acc00e65ae40d2cee7945d78621eac1593a`。件数 0 は未計測であり、失敗率 100% を意味しない。
+**seed 0 の一次比較（全モデル比較は未完了）**。ベースは RVLN `c5ab20baa65a51f9390886f5b60cb91ee8e60d8f`、usim `31b09acc00e65ae40d2cee7945d78621eac1593a`。件数 0 は未計測であり、失敗率 100% を意味しない。
 
 ## 結果
+
+NaVIDA、CMA、OmniVLA-edge は c01 と Galileo 4 件を各 1 回実行した（15/35 モデル×エピソード組、seed 0）。OmniVLA-edge は Galileo で 2/4 到達し、c01 は全 3 モデルで未到達だった。
 
 | モデル | シーン | n | SR | SPL | 経路 m | 最終距離 m | 衝突/走行 | 生 contact/走行 | 推論 ms | Timeout |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,7 +13,7 @@
 | CMA_PM_DA_Aug | corridor | 1 | 0.000 | 0.000 | 0.758 | 1.956 | 0.000 | 0.000 | 41.057 | 1 |
 | CMA_PM_DA_Aug | galileo | 4 | 0.000 | 0.000 | 0.291 | 3.239 | — | 4.000 | 11.487 | 1 |
 | OmniVLA-edge | corridor | 1 | 0.000 | 0.000 | 4.485 | 0.552 | 0.000 | 0.000 | 21.965 | 1 |
-| OmniVLA-edge | galileo | 1 | 1.000 | 0.966 | 1.653 | 0.455 | — | 4.000 | 16.832 | 0 |
+| OmniVLA-edge | galileo | 4 | 0.500 | 0.470 | 2.383 | 0.909 | — | 4.000 | 16.935 | 2 |
 | OmniVLA-original | corridor | 0 | — | — | — | — | — | — | — | — |
 | OmniVLA-original | galileo | 0 | — | — | — | — | — | — | — | — |
 | AsyncVLA | corridor | 0 | — | — | — | — | — | — | — | — |
