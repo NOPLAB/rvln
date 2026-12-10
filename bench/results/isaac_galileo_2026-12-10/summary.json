@@ -80,15 +80,15 @@
     {
       "model": "cma",
       "scene": "corridor",
-      "n_runs": 0,
-      "success_rate": null,
-      "spl": null,
-      "mean_path_length_m": null,
-      "mean_final_distance_m": null,
-      "mean_obstacle_collisions": null,
-      "mean_raw_contact_onsets": null,
-      "mean_inference_ms": null,
-      "n_timeouts": null
+      "n_runs": 1,
+      "success_rate": 0,
+      "spl": 0.0,
+      "mean_path_length_m": 0.7580545995374715,
+      "mean_final_distance_m": 1.955534512274412,
+      "mean_obstacle_collisions": 0,
+      "mean_raw_contact_onsets": 0,
+      "mean_inference_ms": 41.057217141820324,
+      "n_timeouts": 1
     },
     {
       "model": "cma",
@@ -235,6 +235,52 @@
     }
   ],
   "runs": [
+    {
+      "episode": "c01",
+      "seed": 0,
+      "success": false,
+      "spl": 0.0,
+      "path_length_m": 0.7580545995374715,
+      "final_distance_m": 1.955534512274412,
+      "steps": 9,
+      "latencies_ms": [
+        312.89249984547496,
+        6.518997019156814,
+        6.512849126011133,
+        6.500486051663756,
+        6.512223044410348,
+        7.599870208650827,
+        7.664134027436376,
+        7.61757604777813,
+        7.696318905800581
+      ],
+      "stop_reason": "timeout",
+      "timeout": true,
+      "error": "TimeoutError('primitive motion deadline or stale ground-truth pose')",
+      "start_xyyaw": [
+        -0.003872777335345745,
+        4.782612813869491e-05,
+        0.001298928070884965
+      ],
+      "final_xyyaw": [
+        0.43341973423957825,
+        -0.3883752226829529,
+        2.9896540869588795
+      ],
+      "slurm_job_id": 7519,
+      "model": "cma",
+      "scene": "corridor",
+      "contact_onsets": 0,
+      "contact_obstacles": [
+        "left_wall",
+        "red_marker",
+        "right_wall"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": 0,
+      "container_exit": 1,
+      "valid_run": true
+    },
     {
       "episode": "c01",
       "seed": 0,
