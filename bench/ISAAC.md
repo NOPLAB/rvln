@@ -381,6 +381,17 @@ same `ROS_DOMAIN_ID`; their IPC namespaces remain private. A CPU-only check is
 recorded in `runs/validation/ros_udp_pair_1/`; a later Isaac GPU check also
 confirmed cross-container odometry. The full live episode below now exercises
 the same communication path together with inference and actuation.
+
+For a model-free RGB-D smoke with Isaac and the ROS subscriber in **one**
+container, use `--network none`, `--shm-size=4g`, `ROS_LOCALHOST_ONLY=1`,
+`RMW_IMPLEMENTATION=rmw_fastrtps_cpp`, and set `FASTRTPS_DEFAULT_PROFILES_FILE`
+to the mounted `scripts/fastdds_shm.xml` **for both processes**. This SHM-only
+profile allocates 64 MiB per participant to avoid drops on 640×480 RGB-D image
+traffic. Do not use it for the cross-container launchers with private IPC;
+keep their existing UDP profile. The usim provider waits up to 180 wall-clock
+seconds for initial camera delivery and 30 seconds for subsequent missing
+frames, continuing to update Isaac between capture attempts. Allow for initial
+render warmup in the ROS probe and finite simulator run budget.
 Isaac 6.1 imported the original wheel cylinders with intermittent ground
 contact and no useful traction. The prepared URDF uses radius-matched spherical
 collision proxies for the two drive wheels and gives the chassis underside
