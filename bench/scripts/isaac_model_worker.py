@@ -1,7 +1,9 @@
 """Run an RVLN policy in a separate GPU allocation using a shared-file mailbox."""
 import argparse
 import json
+import math
 from pathlib import Path
+import re
 import time
 import traceback
 
@@ -17,14 +19,53 @@ def put(path, data):
     tmp.replace(path)
 
 
+class CmaPolicy:
+    def __init__(self, checkpoint, vocab):
+        from isaac_r2r.cma_model import load_model
+
+        words = json.loads(vocab.read_text())['itos']
+        if len(words) != 2504 or words[:2] != ['<pad>', '<unk>']:
+            raise ValueError('Unexpected CMA vocabulary')
+        self.words = {word: i for i, word in enumerate(words)}
+        self.model = load_model(Path(checkpoint))
+        self.reset()
+
+    def reset(self):
+        self.state = None
+        self.previous = None
+
+    def infer(self, current, depth_path, instruction):
+        tokens = [self.words.get(w, 1) for w in re.findall(r"\w+|[^\w\s]", instruction.lower())][:200]
+        image = np.asarray(current.resize((224, 224), Image.Resampling.BILINEAR))
+        with depth_path.open('rb') as stream:
+            raw = np.frombuffer(stream.read(), dtype='<f4').reshape(480, 640)
+        depth = np.asarray(Image.fromarray(raw).resize((256, 256), Image.Resampling.NEAREST))
+        depth = np.clip(np.nan_to_num(depth, nan=0., posinf=10., neginf=0.), 0, 10) / 10
+        start = time.monotonic()
+        action, self.state = self.model.act(image, depth[:, :, None], tokens, self.previous, self.state)
+        self.previous = action
+        distance = .25 if action == 1 else 0.
+        angle = {2: math.pi/12, 3: -math.pi/12}.get(action, 0.)
+        return [[distance, 0., math.cos(angle), math.sin(angle)]], {
+            'inference_ms': (time.monotonic()-start)*1000,
+            'raw_response': ('stop', 'forward', 'left', 'right')[action],
+        }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('mailbox', type=Path)
     p.add_argument('backend')
     p.add_argument('checkpoint')
+    p.add_argument('--cma-vocab', type=Path)
     args = p.parse_args()
-    policy = build_backend(args.backend, args.checkpoint, 'cuda:0', 120000)
-    print('ready', torch.cuda.get_device_name(0), policy.model_info(), flush=True)
+    if args.backend == 'cma':
+        if args.cma_vocab is None:
+            p.error('CMA requires --cma-vocab')
+        policy = CmaPolicy(args.checkpoint, args.cma_vocab)
+    else:
+        policy = build_backend(args.backend, args.checkpoint, 'cuda:0', 120000)
+    print('ready', torch.cuda.get_device_name(0), args.backend, args.checkpoint, flush=True)
     put(args.mailbox / 'ready.json', {'backend': args.backend})
     previous = None
     episode = None
@@ -50,11 +91,16 @@ def main():
                     with Image.open(request.parent / data['goal_image']) as image:
                         goal = image.convert('RGB')
                 start = time.monotonic()
-                output, diag = policy.infer(
-                    current_image=current, past_image=previous or current,
-                    lang_instruction=data.get('instruction'), goal_image=goal,
-                    goal_pose_xy_theta=None,
-                )
+                if args.backend == 'cma':
+                    output, diag = policy.infer(
+                        current, request.with_suffix('.depth'), data['instruction'],
+                    )
+                else:
+                    output, diag = policy.infer(
+                        current_image=current, past_image=previous or current,
+                        lang_instruction=data.get('instruction'), goal_image=goal,
+                        goal_pose_xy_theta=None,
+                    )
                 torch.cuda.synchronize()
                 result = {
                     'embedding': np.asarray(output).tolist(),

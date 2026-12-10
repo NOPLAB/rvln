@@ -26,6 +26,7 @@ def main():
     p.add_argument('--max-actions', type=int, default=20)
     p.add_argument('--max-sim-seconds', type=float, default=120)
     p.add_argument('--capture-goal', action='store_true')
+    p.add_argument('--rgbd', action='store_true', help='pass timestamp-matched depth to policy')
     args = p.parse_args()
     assert os.listdir('/sys/class/net') == ['lo'], 'Requires network-none Docker'
     assert os.environ['ROS_LOCALHOST_ONLY'] == '1'
@@ -60,6 +61,7 @@ def main():
     pose_wall = 0.0
     rgb = None
     rgb_wall = 0.0
+    depth = {}
     clock = 0.0
     length = 0.0
     recording = False
@@ -93,7 +95,21 @@ def main():
         clock = msg.clock.sec + 1e-9*msg.clock.nanosec
 
     node.create_subscription(PoseStamped, '/sim/ground_truth_pose', on_pose, qos)
+    def stamp(msg):
+        return msg.header.stamp.sec, msg.header.stamp.nanosec
+
+    def on_depth(msg):
+        if (msg.encoding, msg.width, msg.height, msg.step, msg.is_bigendian) != (
+            '32FC1', 640, 480, 2560, 0
+        ):
+            raise ValueError('Unexpected depth encoding or layout')
+        depth[stamp(msg)] = msg
+        if len(depth) > 24:
+            del depth[next(iter(depth))]
+
     node.create_subscription(RosImage, '/camera/color/image_raw', on_rgb, qos)
+    if args.rgbd:
+        node.create_subscription(RosImage, '/camera/depth/image_raw', on_depth, qos)
     node.create_subscription(Clock, '/clock', on_clock, qos)
     stop = threading.Event()
     errors = []
@@ -166,9 +182,12 @@ def main():
                     reason = 'timeout'
                     break
                 threshold = time.monotonic()
-                wait(lambda: rgb_wall > threshold, 15, 'fresh RGB observation')
+                wait(lambda: rgb_wall > threshold and (not args.rgbd or stamp(rgb) in depth),
+                     15, 'fresh RGB/RGB-D observation')
                 target = args.out / f'request-{i:03}'
                 save_rgb(target.with_suffix('.png'))
+                if args.rgbd:
+                    target.with_suffix('.depth').write_bytes(bytes(depth[stamp(rgb)].data))
                 payload = {'seed': args.seed, 'instruction': e['text'], 'pose_xyyaw': pose,
                            'velocity_vw': [0, 0]}
                 target.with_suffix('.tmp').write_text(json.dumps(payload))
