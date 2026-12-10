@@ -27,7 +27,14 @@ def main():
     p.add_argument('--max-sim-seconds', type=float, default=120)
     p.add_argument('--capture-goal', action='store_true')
     p.add_argument('--rgbd', action='store_true', help='pass timestamp-matched depth to policy')
+    p.add_argument('--waypoint-pd', action='store_true', help='use RVLN waypoint controller')
     args = p.parse_args()
+    if args.waypoint_pd:
+        from rvln_edge.waypoint_pd import PathPoint, WaypointPD
+
+        controller = WaypointPD(max_v=.2, max_w=.45)
+    else:
+        controller = None
     assert os.listdir('/sys/class/net') == ['lo'], 'Requires network-none Docker'
     assert os.environ['ROS_LOCALHOST_ONLY'] == '1'
     e = next(e for e in json.loads(args.episodes.read_text())['episodes'] if e['id'] == args.episode)
@@ -198,8 +205,25 @@ def main():
                 if 'error' in ret:
                     raise RuntimeError(ret['error'])
                 latencies.append(ret['inference_ms'])
-                action = decode_action(ret['embedding'][0])
                 print(i, ret, flush=True)
+                if controller is not None:
+                    points = [PathPoint(*values) for values in ret['embedding']]
+                    if not points or any(not all(map(math.isfinite, values))
+                                         for values in ret['embedding']):
+                        raise ValueError('Invalid waypoint chunk')
+                    cmd = controller.compute(path=points)
+                    drive_until = clock + .5
+                    drive_deadline = time.monotonic() + 5
+                    while clock < drive_until:
+                        if time.monotonic() > drive_deadline:
+                            raise TimeoutError('waypoint command deadline')
+                        tick(cmd.linear, cmd.angular)
+                    # The waypoint model has no stop token; use the goal-radius evaluator.
+                    if math.dist(pose[:2], e['goal_xy']) <= e.get('goal_radius_m', .3):
+                        reason = 'goal_radius'
+                        break
+                    continue
+                action = decode_action(ret['embedding'][0])
                 if not action.distance and not action.angle:
                     reason = 'model_stop'
                     break
