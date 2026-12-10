@@ -23,19 +23,19 @@
       "label": "OmniVLA-original",
       "modality": "言語を選択可能。画像/姿勢にも対応",
       "checkpoint": "/mnt/workspace/nop/hf_cache/hub/models--NHirose--omnivla-original/snapshots/e36a84d4923c041149d441f93f3bdb7092bb5f07",
-      "status": "記録済みの重みパスなし（statx: No such file or directory）"
+      "status": "記録済みの重みパスなし（statx: No such file or directory）。HF dry-run 16.0 GB、未取得・未起動。OOM 未検証"
     },
     "asyncvla": {
       "label": "AsyncVLA",
       "modality": "言語を選択可能。画像/姿勢にも対応",
       "checkpoint": "/mnt/workspace/nop/raspicat_vla/models/AsyncVLA_release",
-      "status": "記録済みの重みパスなし（statx: No such file or directory）"
+      "status": "記録済みの重みパスなし（statx: No such file or directory）。HF dry-run 16.6 GB、未取得・未起動。OOM 未検証"
     },
     "navila": {
       "label": "NaVILA",
       "modality": "言語 + RGB",
       "checkpoint": "/mnt/workspace/nop/raspicat_vla/models/navila-llama3-8b-8f",
-      "status": "記録済みの重みパスなし（statx: No such file or directory）"
+      "status": "記録済みの重みパスなし（statx: No such file or directory）。HF dry-run 17.0 GB、未取得・未起動。OOM 未検証"
     },
     "movla": {
       "label": "MoVLA Stage A",
@@ -67,14 +67,14 @@
     {
       "model": "navida",
       "scene": "galileo",
-      "n_runs": 2,
+      "n_runs": 4,
       "success_rate": 0,
       "spl": 0.0,
-      "mean_path_length_m": 0.34487887649088345,
-      "mean_final_distance_m": 2.598138454510809,
+      "mean_path_length_m": 0.31363080725567405,
+      "mean_final_distance_m": 3.131988932959023,
       "mean_obstacle_collisions": null,
-      "mean_raw_contact_onsets": 5,
-      "mean_inference_ms": 418.78718494748074,
+      "mean_raw_contact_onsets": 4.5,
+      "mean_inference_ms": 419.14909861454936,
       "n_timeouts": 1
     },
     {
@@ -381,6 +381,116 @@
       "model": "navida",
       "scene": "galileo",
       "contact_onsets": 6,
+      "contact_obstacles": [
+        "mesh"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": null,
+      "container_exit": 0,
+      "valid_run": true
+    },
+    {
+      "episode": "g03",
+      "seed": 0,
+      "success": false,
+      "spl": 0.0,
+      "path_length_m": 0.20303780373120517,
+      "final_distance_m": 3.2340238405251016,
+      "steps": 20,
+      "latencies_ms": [
+        334.64619098231196,
+        381.4131810795516,
+        350.1951489597559,
+        351.93625185638666,
+        360.0673680193722,
+        385.52839891053736,
+        399.91749497130513,
+        434.9496280774474,
+        457.29465200565755,
+        448.21751210838556,
+        458.5335210431367,
+        460.43380396440625,
+        459.0929851401597,
+        446.46574300713837,
+        459.58698517642915,
+        445.2060789335519,
+        447.06933409906924,
+        447.52348284237087,
+        445.9274159744382,
+        446.78229093551636
+      ],
+      "stop_reason": "action_limit",
+      "timeout": false,
+      "error": null,
+      "start_xyyaw": [
+        -2.100046396255493,
+        0.12450802326202393,
+        -0.07502224977143736
+      ],
+      "final_xyyaw": [
+        -2.1250951290130615,
+        0.13014914095401764,
+        -0.033308598293594484
+      ],
+      "slurm_job_id": 7517,
+      "model": "navida",
+      "scene": "galileo",
+      "contact_onsets": 4,
+      "contact_obstacles": [
+        "mesh"
+      ],
+      "contact_receive_errors": 0,
+      "obstacle_collisions": null,
+      "container_exit": 0,
+      "valid_run": true
+    },
+    {
+      "episode": "g04",
+      "seed": 0,
+      "success": false,
+      "spl": 0.0,
+      "path_length_m": 0.3617276723097242,
+      "final_distance_m": 4.097654982289373,
+      "steps": 20,
+      "latencies_ms": [
+        342.57212188094854,
+        320.0442229863256,
+        338.969558943063,
+        359.5046200789511,
+        373.41796490363777,
+        398.50541204214096,
+        397.70051185041666,
+        431.7148169502616,
+        448.63645592704415,
+        446.81045413017273,
+        446.9479180406779,
+        446.74827507697046,
+        444.3880789913237,
+        458.84281606413424,
+        446.9962250441313,
+        459.82222887687385,
+        455.69278788752854,
+        447.2108269110322,
+        446.6481350827962,
+        447.03193684108555
+      ],
+      "stop_reason": "action_limit",
+      "timeout": false,
+      "error": null,
+      "start_xyyaw": [
+        -3.5912511348724365,
+        2.4698774814605713,
+        0.0001166648035408383
+      ],
+      "final_xyyaw": [
+        -3.641956090927124,
+        2.6860363483428955,
+        -0.5576054139800879
+      ],
+      "slurm_job_id": 7518,
+      "model": "navida",
+      "scene": "galileo",
+      "contact_onsets": 4,
       "contact_obstacles": [
         "mesh"
       ],
