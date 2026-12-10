@@ -41,7 +41,7 @@ def main():
         base_link='base_footprint', wheel_radius=.0762, wheel_separation=.27918,
         left_joint='left_wheel_joint', right_joint='right_wheel_joint',
         camera_enabled=True, camera_width=640, camera_height=480, camera_hz=8,
-        camera_offset=(.1, .032, .2195), contact_out=args.out / 'contacts.json',
+        camera_offset=(.1, .032, .2195),
     )
     load_ros_python()
     import rclpy
@@ -99,6 +99,7 @@ def main():
     def simulate():
         try:
             IsaacSimulator(
+                contact_out=args.out / 'contacts.json',
                 **({'gaussian_tonemapping': True, 'gaussian_sorting': 'rayHitDistance'}
                    if galileo else {})
             ).run(cfg, stop=stop)
