@@ -49,10 +49,12 @@ def main():
     from rclpy.qos import QoSProfile, ReliabilityPolicy
     from rosgraph_msgs.msg import Clock
     from sensor_msgs.msg import Image as RosImage
+    from std_srvs.srv import SetBool
 
     rclpy.init()
     node = rclpy.create_node('rvln_isolated_benchmark')
     pub = node.create_publisher(Twist, '/cmd_vel', 10)
+    motor = node.create_client(SetBool, '/motor_power')
     qos = QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT)
     pose = None
     pose_wall = 0.0
@@ -147,6 +149,13 @@ def main():
             save_rgb(args.out / 'goal.png')
             capture_done = True
         else:
+            wait(lambda: motor.service_is_ready() and pub.get_subscription_count(), 10,
+                 'simulated motor service and command subscriber')
+            enabled = motor.call_async(SetBool.Request(data=True))
+            wait(enabled.done, 10, 'simulated motor enable')
+            if not enabled.result().success:
+                raise RuntimeError(f'Simulator rejected motor enable: {enabled.result().message}')
+            print('SIM_MOTOR_ENABLED', enabled.result().message, flush=True)
             start = pose
             t0 = clock
             recording = True
