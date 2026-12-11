@@ -5,19 +5,13 @@ def test_navila_keeps_accelerate_placement(monkeypatch):
     import sys
     from contextlib import nullcontext
     from types import SimpleNamespace
+    from unittest.mock import Mock
 
     from rvln_remote.backends.navila import NaVILABackend
 
-    class DispatchedModel:
-        config = SimpleNamespace(num_video_frames=8)
-
-        def to(self, *_args, **_kwargs):
-            raise NotImplementedError("Cannot copy out of meta tensor; no data!")
-
-        def eval(self):
-            return self
-
-    model = DispatchedModel()
+    model = Mock(config=SimpleNamespace(num_video_frames=8))
+    model.to.side_effect = NotImplementedError("Cannot copy out of meta tensor; no data!")
+    model.eval.return_value = model
     monkeypatch.setitem(
         sys.modules,
         "psutil",
@@ -71,3 +65,4 @@ def test_navila_keeps_accelerate_placement(monkeypatch):
     )
     backend = NaVILABackend(checkpoint_dir="checkpoint", device="cuda:1")
     assert backend._model is model
+    model.to.assert_not_called()
