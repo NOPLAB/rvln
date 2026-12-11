@@ -1,5 +1,7 @@
 # usim Isaac 閉ループ計測 — corridor c01 / Galileo
 
+> **後日の監査で修正:** 以下の集計値は旧条件・旧採点です。 [75 件の監査](ISAAC_GALILEO_AUDIT_2026-12-11.md)で異常 5 件を除外しました。 現行の数値は[再集計表](../../bench/results/isaac_galileo_2026-12-10/summary.md)を参照してください。
+
 実測・採点済み 75 試行。**n=0 は未計測**であり、失敗率 100% を意味しない。
 RVLN の初回比較は `c5ab20baa65a51f9390886f5b60cb91ee8e60d8f` ベース、
 usim は `31b09acc00e65ae40d2cee7945d78621eac1593a`。

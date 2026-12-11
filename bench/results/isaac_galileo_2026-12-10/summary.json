@@ -75,15 +75,15 @@
     {
       "model": "navida",
       "scene": "corridor",
-      "n_runs": 3,
+      "n_runs": 2,
       "success_rate": 0,
       "spl": 0.0,
-      "mean_path_length_m": 0.832622582701284,
-      "mean_final_distance_m": 2.493729022684098,
-      "mean_obstacle_collisions": 1.3333333333333333,
-      "mean_raw_contact_onsets": 1.3333333333333333,
-      "mean_inference_ms": 435.78028300544247,
-      "n_timeouts": 3
+      "mean_path_length_m": 0.820448957935741,
+      "mean_final_distance_m": 2.440418778426869,
+      "mean_obstacle_collisions": 0,
+      "mean_raw_contact_onsets": 0,
+      "mean_inference_ms": 444.1895783991264,
+      "n_timeouts": 2
     },
     {
       "model": "navida",
@@ -101,28 +101,28 @@
     {
       "model": "cma",
       "scene": "corridor",
-      "n_runs": 3,
+      "n_runs": 1,
       "success_rate": 0,
       "spl": 0.0,
-      "mean_path_length_m": 0.7404228273159288,
-      "mean_final_distance_m": 2.047821599442022,
+      "mean_path_length_m": 0.5752453782936167,
+      "mean_final_distance_m": 2.279566837173555,
       "mean_obstacle_collisions": 0,
       "mean_raw_contact_onsets": 0,
-      "mean_inference_ms": 31.63128869720932,
-      "n_timeouts": 3
+      "mean_inference_ms": 7.848464340592424,
+      "n_timeouts": 1
     },
     {
       "model": "cma",
       "scene": "galileo",
-      "n_runs": 12,
+      "n_runs": 10,
       "success_rate": 0,
       "spl": 0.0,
-      "mean_path_length_m": 0.27134366546043426,
-      "mean_final_distance_m": 3.233201269875009,
+      "mean_path_length_m": 0.23256170214162478,
+      "mean_final_distance_m": 3.2013708129224816,
       "mean_obstacle_collisions": null,
       "mean_raw_contact_onsets": 4,
-      "mean_inference_ms": 11.225518921514873,
-      "n_timeouts": 2
+      "mean_inference_ms": 11.847184891812503,
+      "n_timeouts": 0
     },
     {
       "model": "omnivla_edge",
@@ -315,6 +315,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -376,6 +377,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -445,6 +447,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -497,6 +500,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -548,6 +552,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -601,6 +606,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -668,6 +674,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -739,6 +746,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -849,6 +857,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -909,6 +918,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -972,6 +982,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -1043,6 +1054,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -1101,6 +1113,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -1165,6 +1178,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -1232,6 +1246,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -1278,7 +1293,8 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 1,
-      "valid_run": true
+      "end_reason": "harness_error",
+      "valid_run": false
     },
     {
       "episode": "c01",
@@ -1321,7 +1337,8 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 1,
-      "valid_run": true
+      "end_reason": "harness_error",
+      "valid_run": false
     },
     {
       "episode": "c01",
@@ -1376,6 +1393,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -1431,6 +1449,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -1486,6 +1505,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -1541,6 +1561,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -1596,7 +1617,8 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 1,
-      "valid_run": true
+      "end_reason": "harness_error",
+      "valid_run": false
     },
     {
       "episode": "g02",
@@ -1650,7 +1672,8 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 1,
-      "valid_run": true
+      "end_reason": "harness_error",
+      "valid_run": false
     },
     {
       "episode": "g02",
@@ -1705,6 +1728,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -1760,6 +1784,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -1815,6 +1840,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -1870,6 +1896,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -1925,6 +1952,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -1980,6 +2008,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -2035,6 +2064,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -2083,7 +2113,8 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 4,
       "container_exit": 1,
-      "valid_run": true
+      "end_reason": "harness_error",
+      "valid_run": false
     },
     {
       "episode": "c01",
@@ -2137,6 +2168,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -2186,6 +2218,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -2237,6 +2270,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -2292,6 +2326,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -2347,6 +2382,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -2402,6 +2438,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -2457,6 +2494,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -2511,6 +2549,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -2566,6 +2605,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -2614,6 +2654,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -2667,6 +2708,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -2722,6 +2764,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "action_limit",
       "valid_run": true
     },
     {
@@ -2770,6 +2813,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -2823,6 +2867,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -2901,6 +2946,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -2958,6 +3004,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3011,6 +3058,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3065,6 +3113,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -3115,6 +3164,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -3165,6 +3215,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -3218,6 +3269,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3283,6 +3335,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3371,6 +3424,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3434,6 +3488,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3507,6 +3562,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3573,6 +3629,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3639,6 +3696,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -3698,6 +3756,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3754,6 +3813,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3856,6 +3916,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3940,6 +4001,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -3995,6 +4057,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": 0,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -4044,6 +4107,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -4093,6 +4157,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -4143,6 +4208,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -4203,6 +4269,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -4260,6 +4327,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -4323,6 +4391,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "goal_reached",
       "valid_run": true
     },
     {
@@ -4383,6 +4452,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -4443,6 +4513,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -4505,6 +4576,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -4578,6 +4650,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -4638,6 +4711,7 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
     },
     {
@@ -4717,175 +4791,8 @@
       "contact_receive_errors": 0,
       "obstacle_collisions": null,
       "container_exit": 0,
+      "end_reason": "legacy_time_limit",
       "valid_run": true
-    }
-  ],
-  "scored_episode_seeds": {
-    "navida": {
-      "c01": [
-        0,
-        1,
-        2
-      ],
-      "g01": [
-        0,
-        1,
-        2
-      ],
-      "g02": [
-        0,
-        1,
-        2
-      ],
-      "g03": [
-        0,
-        1,
-        2
-      ],
-      "g04": [
-        0,
-        1,
-        2
-      ]
-    },
-    "cma": {
-      "c01": [
-        0,
-        1,
-        2
-      ],
-      "g01": [
-        0,
-        1,
-        2
-      ],
-      "g02": [
-        0,
-        1,
-        2
-      ],
-      "g03": [
-        0,
-        1,
-        2
-      ],
-      "g04": [
-        0,
-        1,
-        2
-      ]
-    },
-    "omnivla_edge": {
-      "c01": [
-        0,
-        1,
-        2
-      ],
-      "g01": [
-        0,
-        1,
-        2
-      ],
-      "g02": [
-        0,
-        1,
-        2
-      ],
-      "g03": [
-        0,
-        1,
-        2
-      ],
-      "g04": [
-        0,
-        1,
-        2
-      ]
-    },
-    "omnivla": {
-      "c01": [
-        0,
-        1,
-        2
-      ],
-      "g01": [
-        0,
-        1,
-        2
-      ],
-      "g02": [
-        0,
-        1,
-        2
-      ],
-      "g03": [
-        0,
-        1,
-        2
-      ],
-      "g04": [
-        0,
-        1,
-        2
-      ]
-    },
-    "asyncvla": {
-      "c01": [
-        0,
-        1,
-        2
-      ],
-      "g01": [
-        0,
-        1,
-        2
-      ],
-      "g02": [
-        0,
-        1,
-        2
-      ],
-      "g03": [
-        0,
-        1,
-        2
-      ],
-      "g04": [
-        0,
-        1,
-        2
-      ]
-    },
-    "navila": {
-      "c01": [],
-      "g01": [],
-      "g02": [],
-      "g03": [],
-      "g04": []
-    },
-    "movla": {
-      "c01": [],
-      "g01": [],
-      "g02": [],
-      "g03": [],
-      "g04": []
-    }
-  },
-  "first_action_probes": [
-    {
-      "input": "保存済み RaspiCat 実写",
-      "forward": 0,
-      "n": 10
-    },
-    {
-      "input": "高さ50 cmのスマホ実写",
-      "forward": 10,
-      "n": 10
-    },
-    {
-      "input": "Galileo aisle / 色補正 / clean-view",
-      "forward": 0,
-      "n": 180
     }
   ]
 }

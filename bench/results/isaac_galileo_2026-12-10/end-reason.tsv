@@ -1,0 +1,76 @@
+job	model	episode	seed	end_reason	valid	exit	error
+7588	asyncvla	c01	0	legacy_time_limit	True	0	
+7593	asyncvla	c01	1	legacy_time_limit	True	0	
+7598	asyncvla	c01	2	legacy_time_limit	True	0	
+7589	asyncvla	g01	0	goal_reached	True	0	
+7594	asyncvla	g01	1	goal_reached	True	0	
+7599	asyncvla	g01	2	goal_reached	True	0	
+7590	asyncvla	g02	0	legacy_time_limit	True	0	
+7595	asyncvla	g02	1	legacy_time_limit	True	0	
+7600	asyncvla	g02	2	legacy_time_limit	True	0	
+7591	asyncvla	g03	0	legacy_time_limit	True	0	
+7596	asyncvla	g03	1	legacy_time_limit	True	0	
+7601	asyncvla	g03	2	legacy_time_limit	True	0	
+7592	asyncvla	g04	0	legacy_time_limit	True	0	
+7597	asyncvla	g04	1	legacy_time_limit	True	0	
+7602	asyncvla	g04	2	goal_reached	True	0	
+7519	cma	c01	0	harness_error	False	1	TimeoutError('primitive motion deadline or stale ground-truth pose')
+7532	cma	c01	1	harness_error	False	1	TimeoutError('primitive motion deadline or stale ground-truth pose')
+7547	cma	c01	2	legacy_time_limit	True	0	
+7520	cma	g01	0	action_limit	True	0	
+7535	cma	g01	1	action_limit	True	0	
+7550	cma	g01	2	action_limit	True	0	
+7521	cma	g02	0	harness_error	False	1	TimeoutError('primitive motion deadline or stale ground-truth pose')
+7538	cma	g02	1	harness_error	False	1	TimeoutError('primitive motion deadline or stale ground-truth pose')
+7553	cma	g02	2	action_limit	True	0	
+7522	cma	g03	0	action_limit	True	0	
+7541	cma	g03	1	action_limit	True	0	
+7556	cma	g03	2	action_limit	True	0	
+7523	cma	g04	0	action_limit	True	0	
+7544	cma	g04	1	action_limit	True	0	
+7559	cma	g04	2	action_limit	True	0	
+7514	navida	c01	0	harness_error	False	1	TimeoutError('primitive motion deadline or stale ground-truth pose')
+7531	navida	c01	1	legacy_time_limit	True	0	
+7546	navida	c01	2	legacy_time_limit	True	0	
+7515	navida	g01	0	legacy_time_limit	True	0	
+7534	navida	g01	1	action_limit	True	0	
+7549	navida	g01	2	action_limit	True	0	
+7516	navida	g02	0	action_limit	True	0	
+7537	navida	g02	1	action_limit	True	0	
+7552	navida	g02	2	legacy_time_limit	True	0	
+7517	navida	g03	0	action_limit	True	0	
+7540	navida	g03	1	legacy_time_limit	True	0	
+7555	navida	g03	2	legacy_time_limit	True	0	
+7518	navida	g04	0	action_limit	True	0	
+7543	navida	g04	1	legacy_time_limit	True	0	
+7558	navida	g04	2	legacy_time_limit	True	0	
+7570	omnivla	c01	0	legacy_time_limit	True	0	
+7575	omnivla	c01	1	legacy_time_limit	True	0	
+7580	omnivla	c01	2	legacy_time_limit	True	0	
+7571	omnivla	g01	0	goal_reached	True	0	
+7576	omnivla	g01	1	goal_reached	True	0	
+7581	omnivla	g01	2	goal_reached	True	0	
+7572	omnivla	g02	0	legacy_time_limit	True	0	
+7577	omnivla	g02	1	legacy_time_limit	True	0	
+7582	omnivla	g02	2	legacy_time_limit	True	0	
+7573	omnivla	g03	0	legacy_time_limit	True	0	
+7578	omnivla	g03	1	legacy_time_limit	True	0	
+7583	omnivla	g03	2	legacy_time_limit	True	0	
+7574	omnivla	g04	0	goal_reached	True	0	
+7579	omnivla	g04	1	legacy_time_limit	True	0	
+7584	omnivla	g04	2	legacy_time_limit	True	0	
+7524	omnivla_edge	c01	0	legacy_time_limit	True	0	
+7533	omnivla_edge	c01	1	legacy_time_limit	True	0	
+7548	omnivla_edge	c01	2	legacy_time_limit	True	0	
+7525	omnivla_edge	g01	0	goal_reached	True	0	
+7536	omnivla_edge	g01	1	goal_reached	True	0	
+7551	omnivla_edge	g01	2	goal_reached	True	0	
+7526	omnivla_edge	g02	0	goal_reached	True	0	
+7539	omnivla_edge	g02	1	legacy_time_limit	True	0	
+7554	omnivla_edge	g02	2	goal_reached	True	0	
+7527	omnivla_edge	g03	0	legacy_time_limit	True	0	
+7542	omnivla_edge	g03	1	legacy_time_limit	True	0	
+7557	omnivla_edge	g03	2	legacy_time_limit	True	0	
+7528	omnivla_edge	g04	0	legacy_time_limit	True	0	
+7545	omnivla_edge	g04	1	legacy_time_limit	True	0	
+7560	omnivla_edge	g04	2	legacy_time_limit	True	0	
