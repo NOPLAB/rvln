@@ -81,8 +81,9 @@ class NaVILABackend(VLABackend):
                 torch.cuda.current_device(): gpu_budget,
                 "cpu": psutil.virtual_memory().available,
             }
+            # NaVILA generates autoregressively; the OpenVLA-OFT SDPA fork is bidirectional.
             tokenizer, model, processor, _ = load_pretrained_model(
-                checkpoint_dir, model_name, max_memory=max_memory
+                checkpoint_dir, model_name, max_memory=max_memory, attn_implementation="eager"
             )
         self._device = device
         self._torch = torch

@@ -1,3 +1,6 @@
+"""Check NaVILA load options without CUDA or checkpoint dependencies."""
+
+
 def test_navila_keeps_accelerate_placement(monkeypatch):
     import sys
     from contextlib import nullcontext
@@ -23,7 +26,10 @@ def test_navila_keeps_accelerate_placement(monkeypatch):
 
     def load(*args, **kwargs):
         assert args == ("checkpoint", "checkpoint")
-        assert kwargs == {"max_memory": {1: 29 * 1024**3, "cpu": 123}}
+        assert kwargs == {
+            "max_memory": {1: 29 * 1024**3, "cpu": 123},
+            "attn_implementation": "eager",
+        }
         return None, model, None, 2048
 
     monkeypatch.setitem(
