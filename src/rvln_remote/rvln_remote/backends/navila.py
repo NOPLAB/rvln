@@ -62,6 +62,7 @@ class NaVILABackend(VLABackend):
     """Run the official NaVILA checkpoint on a GPU and return one short action."""
 
     def __init__(self, *, checkpoint_dir: str, device: str = "cuda:0") -> None:
+        import psutil
         import torch
         from llava.conversation import SeparatorStyle, conv_templates
         from llava.constants import IMAGE_TOKEN_INDEX
@@ -71,11 +72,23 @@ class NaVILABackend(VLABackend):
         if not device.startswith("cuda") or not torch.cuda.is_available():
             raise ValueError("NaVILA upstream inference requires a CUDA device")
         model_name = checkpoint_dir.rstrip("/").split("/")[-1]
-        tokenizer, model, processor, _ = load_pretrained_model(checkpoint_dir, model_name)
+        with torch.cuda.device(device):
+            # Upstream only honors automatic placement when device is "cuda".
+            # Restrict it to the selected GPU and leave room for vision and generation.
+            free_bytes, _ = torch.cuda.mem_get_info()
+            gpu_budget = max(0, free_bytes - 3 * 1024**3)
+            max_memory = {
+                torch.cuda.current_device(): gpu_budget,
+                "cpu": psutil.virtual_memory().available,
+            }
+            tokenizer, model, processor, _ = load_pretrained_model(
+                checkpoint_dir, model_name, max_memory=max_memory
+            )
         self._device = device
         self._torch = torch
         self._tokenizer = tokenizer
-        self._model = model.to(device).eval()
+        # Keep the dispatcher hooks; offloaded weights are represented by meta tensors.
+        self._model = model.eval()
         self._processor = processor
         self._conv_templates = conv_templates
         self._separator_style = SeparatorStyle
