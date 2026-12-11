@@ -46,7 +46,13 @@ def main():
     p.add_argument("--map", nargs=2, action="append", metavar=("SCENE", "YAML"), default=[])
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--include-jobs", nargs="*", default=None)
+    p.add_argument("--audit-summary", type=Path)
     args = p.parse_args()
+    audit = {}
+    if args.audit_summary:
+        audit = {
+            str(r["slurm_job_id"]): r for r in json.loads(args.audit_summary.read_text())["runs"]
+        }
     recordings = {}
     maps = {}
     for scene, path in args.map:
@@ -74,9 +80,11 @@ def main():
         with pose.open(newline="") as f:
             trace = [(float(r["x"]), float(r["y"])) for r in csv.DictReader(f)]
         if trace:
-            label = (
-                f"{pose.parent.parent.name} / seed {data['seed']} / {job} / {data['stop_reason']}"
-            )
+            row = audit.get(job)
+            reason = row["end_reason"] if row else data["stop_reason"]
+            if row and not row["valid_run"]:
+                reason += " (無効・採点外)"
+            label = f"{pose.parent.parent.name} / seed {data['seed']} / {job} / {reason}"
             recordings.setdefault(data["episode"], []).append((label, trace))
     blocks = []
     sources = []
@@ -97,7 +105,8 @@ def main():
         f"""<!doctype html><html lang="ja"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RVLN Isaac trajectories</title><style>
-body {{background:#101828;color:#f1f5f9;font:16px system-ui;max-width:960px;margin:2em auto;padding:0 1em}}
+body {{background:#101828;color:#f1f5f9;font:16px system-ui;
+max-width:960px;margin:2em auto;padding:0 1em}}
 section {{margin-block:2em}} svg {{display:block;background:#334155;width:100%;max-height:580px}}
 h2 {{font-size:1.1rem}} li {{margin:.3em 0}}
 </style><h1>RVLN Isaac — 実測軌跡</h1>

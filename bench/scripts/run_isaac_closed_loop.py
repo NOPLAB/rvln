@@ -9,14 +9,38 @@ from pathlib import Path
 import threading
 import time
 
-from PIL import Image
-from bench.navida_step import angle_delta, decode_action
-from usim.bridges.ros_runtime import load_ros_python
-from usim.simulation import SimulationConfig
-from usim_isaacsim import IsaacSimulator
+
+def motion_end(episode_sim, drive_sim, pose_age, sim_limit):
+    """Prefer a health fault over a budget; use the selected simulated time base."""
+    if pose_age > 2:
+        raise TimeoutError(f"Ground-truth pose stale: age={pose_age:.3f}s")
+    return (
+        "sim_time_limit"
+        if (episode_sim if drive_sim is None else drive_sim) >= sim_limit
+        else None
+    )
+
+
+def primitive_turn_complete(error, target, *, evaluator):
+    tolerance = min(math.radians(5), abs(target) / 3) if evaluator else min(0.035, abs(target) / 4)
+    return abs(error) <= tolerance
+
+
+def in_goal(pose, goal, radius):
+    return math.dist(pose[:2], goal) <= radius
+
+
+class IsaacError(RuntimeError):
+    """The simulator crashed or failed to shut down."""
 
 
 def main():
+    from PIL import Image
+    from bench.navida_step import angle_delta, decode_action
+    from usim.bridges.ros_runtime import load_ros_python
+    from usim.simulation import SimulationConfig
+    from usim_isaacsim import IsaacSimulator
+
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("episodes", type=Path)
     p.add_argument("episode")
@@ -27,8 +51,18 @@ def main():
     p.add_argument("--max-actions", type=int, default=20)
     p.add_argument("--max-sim-seconds", type=float, default=120)
     p.add_argument("--capture-goal", action="store_true")
+    p.add_argument(
+        "--drive-smoke", action="store_true", help="check straight drive without a model"
+    )
     p.add_argument("--rgbd", action="store_true", help="pass timestamp-matched depth to policy")
     p.add_argument("--waypoint-pd", action="store_true", help="use RVLN waypoint controller")
+    p.add_argument(
+        "--drive-budget", action="store_true", help="count simulated actuation time only"
+    )
+    p.add_argument(
+        "--goal-auto-stop", action="store_true", help="use evaluator stop for all policies"
+    )
+    p.add_argument("--wall-seconds", type=float, default=330, help="wall clock watchdog")
     args = p.parse_args()
     if args.waypoint_pd:
         from rvln_edge.waypoint_pd import PathPoint, WaypointPD
@@ -42,6 +76,7 @@ def main():
         e for e in json.loads(args.episodes.read_text())["episodes"] if e["id"] == args.episode
     )
     galileo = e["scene"] == "galileo"
+    goal_radius = e.get("goal_radius_m", 0.3)
     x, y, yaw = e["start_xyyaw"]
     if args.capture_goal:
         x, y = e["goal_xy"]
@@ -80,6 +115,9 @@ def main():
     qos = QoSProfile(depth=10, reliability=ReliabilityPolicy.BEST_EFFORT)
     pose = None
     pose_wall = 0.0
+    pose_stamp = None
+    rgb_count = 0
+    max_pose_gap = 0.0
     rgb = None
     rgb_wall = 0.0
     depth = {}
@@ -94,7 +132,14 @@ def main():
     commands.writerow(["t", "v", "w"])
 
     def on_pose(msg):
-        nonlocal pose, pose_wall, length
+        nonlocal pose, pose_wall, pose_stamp, max_pose_gap, length
+        sample = stamp(msg)
+        if pose_stamp is not None and sample <= pose_stamp:
+            return
+        pose_stamp = sample
+        now = time.monotonic()
+        if recording and pose_wall:
+            max_pose_gap = max(max_pose_gap, now - pose_wall)
         pt, q = msg.pose.position, msg.pose.orientation
         a = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
         new = (pt.x, pt.y, a)
@@ -102,10 +147,12 @@ def main():
             length += math.dist(pose[:2], new[:2])
             poses.writerow([clock - t0, *new])
         pose = new
-        pose_wall = time.monotonic()
+        pose_wall = now
 
     def on_rgb(msg):
-        nonlocal rgb, rgb_wall
+        nonlocal rgb, rgb_wall, rgb_count
+        if recording:
+            rgb_count += 1
         if (msg.encoding, msg.width, msg.height, msg.step) != ("rgb8", 640, 480, 1920):
             raise ValueError(
                 f"Unexpected RGB encoding/shape: {msg.encoding} {msg.width}x{msg.height}"
@@ -158,19 +205,22 @@ def main():
     thread = threading.Thread(target=simulate, daemon=True)
     thread.start()
     last_cmd = 0.0
+    last_active = False
 
     def tick(v=0.0, w=0.0):
-        nonlocal last_cmd
+        nonlocal last_cmd, last_active
         rclpy.spin_once(node, timeout_sec=0.025)
         now = time.monotonic()
         if errors or not thread.is_alive():
-            raise RuntimeError(f"Isaac exited: {errors}")
-        if now - last_cmd >= 0.05:
+            raise IsaacError(f"Isaac exited: {errors}")
+        if now - pose_wall >= 0.5:
+            v = w = 0.0
+        active = bool(v or w)
+        if active != last_active or now - last_cmd >= 0.05:
             msg = Twist()
-            if now - pose_wall < 0.5:
-                msg.linear.x, msg.angular.z = v, w
+            msg.linear.x, msg.angular.z = v, w
             pub.publish(msg)
-            last_cmd = now
+            last_cmd, last_active = now, active
             if recording:
                 commands.writerow([clock - t0, msg.linear.x, msg.angular.z])
 
@@ -190,6 +240,25 @@ def main():
     start = None
     capture_done = False
     wall_limit = None
+    drive_elapsed = 0.0
+    wall_start = None
+    diagnostic = None
+
+    def budget(drive_total):
+        if time.monotonic() >= wall_limit:
+            if args.drive_budget:
+                raise TimeoutError("Episode wall watchdog expired")
+            return "wall_time_limit"
+        return motion_end(
+            clock - t0,
+            drive_total if args.drive_budget else None,
+            time.monotonic() - pose_wall,
+            args.max_sim_seconds,
+        )
+
+    def at_goal():
+        return in_goal(pose, e["goal_xy"], goal_radius)
+
     try:
         wait(lambda: rgb is not None and pose is not None and clock >= 2, 360, "RGB/pose startup")
         if args.capture_goal:
@@ -209,11 +278,24 @@ def main():
             start = pose
             t0 = clock
             recording = True
-            wall_limit = time.monotonic() + 330
+            wall_start = time.monotonic()
+            wall_limit = wall_start + args.wall_seconds
             poses.writerow([0, *pose])
-            for i in range(args.max_actions):
-                if clock - t0 >= args.max_sim_seconds or time.monotonic() >= wall_limit:
-                    reason = "timeout"
+            if args.drive_smoke:
+                until = clock + 5
+                watchdog = time.monotonic() + 30
+                while clock < until:
+                    if time.monotonic() >= watchdog or time.monotonic() - pose_wall > 2:
+                        raise TimeoutError("Model-free drive watchdog expired")
+                    tick(0.2)
+                reason = "drive_smoke"
+            for i in range(0 if args.drive_smoke else args.max_actions):
+                limit = budget(drive_elapsed)
+                if limit:
+                    reason = limit
+                    break
+                if args.goal_auto_stop and i and at_goal():
+                    reason = "goal_radius"
                     break
                 threshold = time.monotonic()
                 wait(
@@ -240,6 +322,11 @@ def main():
                     raise RuntimeError(ret["error"])
                 latencies.append(ret["inference_ms"])
                 print(i, ret, flush=True)
+                limit = budget(drive_elapsed)
+                if limit:
+                    reason = limit
+                    break
+                drive_start = clock
                 if controller is not None:
                     points = [PathPoint(*values) for values in ret["embedding"]]
                     if not points or any(
@@ -250,12 +337,23 @@ def main():
                     drive_until = clock + 0.5
                     drive_deadline = time.monotonic() + 5
                     while clock < drive_until:
+                        limit = (
+                            budget(drive_elapsed + clock - drive_start)
+                            if args.drive_budget
+                            else None
+                        )
+                        if limit or (args.goal_auto_stop and at_goal()):
+                            break
                         if time.monotonic() > drive_deadline:
-                            raise TimeoutError("waypoint command deadline")
+                            raise TimeoutError("Waypoint wall watchdog expired")
                         tick(cmd.linear, cmd.angular)
-                    # The waypoint model has no stop token; use the goal-radius evaluator.
-                    if math.dist(pose[:2], e["goal_xy"]) <= e.get("goal_radius_m", 0.3):
+                    drive_elapsed += clock - drive_start
+                    # Waypoint policies have no stop token.
+                    if at_goal():
                         reason = "goal_radius"
+                        break
+                    if limit:
+                        reason = limit
                         break
                     continue
                 action = decode_action(ret["embedding"][0])
@@ -263,8 +361,9 @@ def main():
                     reason = "model_stop"
                     break
                 px, py, pyaw = pose
-                deadline = clock + 25
-                wall_deadline = min(wall_limit, time.monotonic() + 60)
+                primitive_start_wall = time.monotonic()
+                deadline = drive_start + 25
+                wall_deadline = primitive_start_wall + 60
                 while True:
                     now = time.monotonic()
                     remaining = action.distance - (
@@ -273,28 +372,64 @@ def main():
                     angle = angle_delta(pyaw + action.angle, pose[2])
                     if action.distance and remaining <= min(0.05, action.distance / 4):
                         break
-                    if action.angle and abs(angle) <= min(0.035, abs(action.angle) / 4):
+                    if action.angle and primitive_turn_complete(
+                        angle,
+                        action.angle,
+                        evaluator=args.goal_auto_stop,
+                    ):
                         break
-                    if clock >= deadline or now >= wall_deadline or now - pose_wall > 2:
-                        raise TimeoutError("primitive motion deadline or stale ground-truth pose")
+                    diagnostic = dict(
+                        action=i,
+                        remaining_m=remaining if action.distance else None,
+                        remaining_rad=angle if action.angle else None,
+                        pose_age_s=now - pose_wall,
+                        primitive_sim_s=clock - drive_start,
+                        primitive_wall_s=now - primitive_start_wall,
+                        episode_sim_s=clock - t0,
+                    )
+                    limit = budget(drive_elapsed + clock - drive_start)
+                    if limit or (args.goal_auto_stop and at_goal()):
+                        break
+                    if clock >= deadline:
+                        raise TimeoutError(f"Primitive simulated motion deadline: {diagnostic}")
+                    if now >= wall_deadline:
+                        raise TimeoutError(f"Primitive wall watchdog expired: {diagnostic}")
                     v = min(0.1, max(0.04, remaining)) if action.distance else 0.0
                     w = max(-0.35, min(0.35, 2 * angle)) if action.angle else 0.0
                     tick(v, w)
+                drive_elapsed += clock - drive_start
                 settle = clock + 0.3
                 wait(lambda: clock >= settle, 10, "post-actuation settling")
+                if args.goal_auto_stop and at_goal():
+                    reason = "goal_radius"
+                    break
+                if limit:
+                    reason = limit
+                    break
             settle = clock + 0.3
             wait(lambda: clock >= settle, 10, "final settling")
+            if args.drive_smoke:
+                dx, dy = pose[0] - start[0], pose[1] - start[1]
+                projected = dx * math.cos(start[2]) + dy * math.sin(start[2])
+                if projected < 0.5:
+                    raise RuntimeError(f"Model-free straight drive moved only {projected:.3f} m")
+                print(f"DRIVE_SMOKE_OK forward={projected:.3f} m path={length:.3f} m", flush=True)
     except Exception as exc:
-        reason = "timeout" if isinstance(exc, TimeoutError) else "error"
+        reason = "isaac_error" if isinstance(exc, IsaacError) else "harness_error"
         error = repr(exc)
         print(error, flush=True)
     finally:
+        wall_end = time.monotonic()
         recording = False
         pub.publish(Twist())
         stop.set()
-        if not args.capture_goal or not capture_done:
+        thread.join(timeout=30)
+        if errors or thread.is_alive():
+            reason = "isaac_error"
+        if not args.capture_goal or not capture_done or reason == "isaac_error":
             d = math.dist(pose[:2], e["goal_xy"]) if pose is not None and start else None
-            success = d is not None and d <= e.get("goal_radius_m", 0.3)
+            valid = reason not in {"isaac_error", "harness_error"}
+            success = valid and d is not None and d <= goal_radius
             result = {
                 "episode": args.episode,
                 "seed": args.seed,
@@ -305,7 +440,16 @@ def main():
                 "steps": len(latencies),
                 "latencies_ms": latencies,
                 "stop_reason": reason,
-                "timeout": reason == "timeout",
+                "timeout": reason in {"sim_time_limit", "wall_time_limit"},
+                "valid_run": valid,
+                "isaac_errors": errors,
+                "isaac_thread_alive": thread.is_alive(),
+                "episode_sim_s": clock - t0 if start else None,
+                "drive_sim_s": drive_elapsed if start else None,
+                "episode_wall_s": wall_end - wall_start if start else None,
+                "rgb_callbacks": rgb_count,
+                "max_pose_wall_gap_s": max_pose_gap,
+                "last_primitive": diagnostic,
                 "error": error,
                 "start_xyyaw": start,
                 "final_xyyaw": pose if start else None,
@@ -313,7 +457,6 @@ def main():
             (args.out / "result.json").write_text(json.dumps(result, indent=2) + "\n")
         pose_file.close()
         cmd_file.close()
-        thread.join(timeout=30)
         node.destroy_node()
         rclpy.shutdown()
     if error or errors or thread.is_alive():

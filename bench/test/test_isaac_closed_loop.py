@@ -1,0 +1,81 @@
+"""Regression tests for the Isaac harness and its scorer without a simulator."""
+
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+import pytest
+
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+if not SCRIPTS.is_dir():
+    SCRIPTS = Path(__file__).parent
+
+
+def test_failed_primitive_is_unscored(tmp_path):
+    """A partial result from a failed container cannot populate score means."""
+    d = tmp_path / "runs/cma/c01-0-1"
+    d.mkdir(parents=True)
+    (d / "result.json").write_text(
+        json.dumps(
+            dict(
+                episode="c01",
+                seed=0,
+                steps=3,
+                success=True,
+                spl=0.95,
+                path_length_m=2.1,
+                final_distance_m=0.25,
+                timeout=True,
+                latencies_ms=[12],
+                stop_reason="timeout",
+                error="TimeoutError('primitive motion deadline or stale ground-truth pose')",
+            )
+        )
+    )
+    (d / "container_exit.txt").write_text("1\n")
+    models = tmp_path / "models.json"
+    models.write_text('{"cma":{"label":"CMA"}}')
+    subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS / "summarize_isaac_galileo.py"),
+            str(tmp_path / "runs"),
+            str(models),
+            str(tmp_path),
+            "--jobs",
+            "1",
+        ],
+        check=True,
+    )
+    data = json.loads((tmp_path / "summary.json").read_text())
+    assert data["groups"][0]["n_runs"] == 0
+    assert data["groups"][0]["success_rate"] is None
+    assert data["runs"][0]["end_reason"] == "harness_error"
+
+
+def load_runner():
+    spec = importlib.util.spec_from_file_location("runner", SCRIPTS / "run_isaac_closed_loop.py")
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    return runner
+
+
+def test_deadlines_use_drive_budget_and_distinguish_stale_pose():
+    """Inferred wall delays and episode budget are not primitive errors."""
+    runner = load_runner()
+    assert runner.motion_end(120, 119, 1.0, 120) is None
+    assert runner.motion_end(120, 120, 0.1, 120) == "sim_time_limit"
+    with pytest.raises(TimeoutError, match="Ground-truth pose stale"):
+        runner.motion_end(12, 5, 2.1, 120)
+
+
+def test_goal_evaluation_and_calibrated_turn_tolerance():
+    """The opt-in protocol accepts a 2.3 degree residual like RaspiCat."""
+    runner = load_runner()
+    assert runner.primitive_turn_complete(0.04, 0.52, evaluator=True)
+    assert not runner.primitive_turn_complete(0.04, 0.52, evaluator=False)
+    assert runner.in_goal((2.10, 0.05, 0), (2.35, 0), 0.30)
+    assert not runner.in_goal((1.90, 0.05, 0), (2.35, 0), 0.30)

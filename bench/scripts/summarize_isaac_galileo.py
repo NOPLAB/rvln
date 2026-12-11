@@ -6,6 +6,21 @@ from pathlib import Path
 from statistics import mean
 
 
+def end_reason(data):
+    reason = data["stop_reason"]
+    if reason == "isaac_error" or data.get("isaac_errors"):
+        return "isaac_error"
+    if (
+        data.get("error")
+        or data["container_exit"] != 0
+        or reason in {"error", "harness_error"}
+        or data["path_length_m"] is None
+        or data["steps"] <= 0
+    ):
+        return "harness_error"
+    return {"goal_radius": "goal_reached", "timeout": "legacy_time_limit"}.get(reason, reason)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("runs", type=Path)
@@ -40,11 +55,15 @@ def main():
         )
         rc = path.with_name("container_exit.txt")
         data["container_exit"] = int(rc.read_text()) if rc.is_file() else None
-        data["valid_run"] = (
-            data["path_length_m"] is not None
-            and data["steps"] > 0
-            and data["stop_reason"] != "error"
-        )
+        data["end_reason"] = end_reason(data)
+        data["valid_run"] = data["end_reason"] in {
+            "goal_reached",
+            "action_limit",
+            "model_stop",
+            "sim_time_limit",
+            "wall_time_limit",
+            "legacy_time_limit",
+        }
         runs.append(data)
     columns = (
         "モデル",

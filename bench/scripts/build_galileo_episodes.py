@@ -71,25 +71,29 @@ def main():
             "g01",
             [1.685914284, 2.381952283, 3.0993086736723763],
             [-0.38911208, 2.428493262],
-            "Go straight between the purple crates and the green-labeled pallet. Stop facing the dark shutter once both stacks are behind you.",
+            "Go straight between the purple crates and the green-labeled pallet. "
+            "Stop facing the dark shutter once both stacks are behind you.",
         ),
         (
             "g02",
             [-2.692374942, 5.117170337, -0.03364412466018706],
             [0.45, 5.01],
-            "Follow the white line along the left wall. Stop in the open aisle before the purple crates on the right.",
+            "Follow the white line along the left wall. "
+            "Stop in the open aisle before the purple crates on the right.",
         ),
         (
             "g03",
             [-2.099765547, 0.124947106, -0.07891310897716937],
             [1.1, -0.11],
-            "Go straight across the open floor toward the white wheeled robot. Stop on the floor in front of it without touching it.",
+            "Go straight across the open floor toward the white wheeled robot. "
+            "Stop on the floor in front of it without touching it.",
         ),
         (
             "g04",
             [-3.59, 2.47, 0.0],
             [0.45, 2.47],
-            "Go straight between the purple crates on the left and the tall boxes on the right. Stop in the open aisle just beyond the stacks.",
+            "Go straight between the purple crates on the left and the tall boxes on the right. "
+            "Stop in the open aisle just beyond the stacks.",
         ),
     ]
     episodes = []
