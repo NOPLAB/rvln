@@ -116,3 +116,13 @@ def test_forward_primitive_requires_distance_and_heading():
     assert not runner.forward_complete(0.03, 1.0, 0.0)
     assert not runner.forward_complete(0.01, 1.0, math.radians(9))
     assert runner.forward_complete(0.01, 1.0, math.radians(1))
+
+
+def test_command_cadence_does_not_fill_motor_queue_before_enable():
+    runner = load_runner()
+    assert not runner.command_due(False, False, False, 10)
+    assert not runner.command_due(False, True, False, 10)
+    assert runner.command_due(True, True, False, 0.0)
+    assert runner.command_due(True, False, True, 0.0)
+    assert not runner.command_due(True, True, True, 0.02)
+    assert runner.command_due(True, True, True, 0.05)

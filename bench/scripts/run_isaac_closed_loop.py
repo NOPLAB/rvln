@@ -30,6 +30,11 @@ def in_goal(pose, goal, radius):
     return math.dist(pose[:2], goal) <= radius
 
 
+def command_due(armed, active, last_active, wall_elapsed):
+    """Avoid queuing startup zeros; refresh armed commands in wall time."""
+    return armed and (active != last_active or wall_elapsed >= 0.05)
+
+
 def forward_tolerance(distance):
     return min(0.02, distance / 4)
 
@@ -233,6 +238,7 @@ def main():
     thread.start()
     last_cmd = 0.0
     last_active = False
+    motor_armed = False
 
     def tick(v=0.0, w=0.0):
         nonlocal last_cmd, last_active
@@ -243,7 +249,7 @@ def main():
         if now - pose_wall >= 0.5:
             v = w = 0.0
         active = bool(v or w)
-        if active != last_active or now - last_cmd >= 0.05:
+        if command_due(motor_armed, active, last_active, now - last_cmd):
             msg = Twist()
             msg.linear.x, msg.angular.z = v, w
             pub.publish(msg)
@@ -352,6 +358,7 @@ def main():
             wait(enabled.done, 10, "simulated motor enable")
             if not enabled.result().success:
                 raise RuntimeError(f"Simulator rejected motor enable: {enabled.result().message}")
+            motor_armed = True
             print("SIM_MOTOR_ENABLED", enabled.result().message, flush=True)
             start = pose
             t0 = clock
