@@ -2,6 +2,7 @@
   "gates": [
     {
       "job": "7612",
+      "scene": "c01",
       "node": "pve2ubuntu",
       "gpu": "RTX 5070 Ti",
       "status": "不合格",
@@ -21,6 +22,7 @@
     },
     {
       "job": "7676",
+      "scene": "c01",
       "node": "pve2ubuntu",
       "gpu": "RTX 5070 Ti",
       "status": "不合格",
@@ -40,6 +42,7 @@
     },
     {
       "job": "7683",
+      "scene": "c01",
       "node": "pve2ubuntu",
       "gpu": "RTX 5070 Ti",
       "status": "不合格",
@@ -86,6 +89,7 @@
     },
     {
       "job": "7686",
+      "scene": "c01",
       "node": "pve2ubuntu",
       "gpu": "RTX 5070 Ti",
       "status": "不合格",
@@ -132,12 +136,14 @@
     },
     {
       "job": "7687",
+      "scene": "c01",
       "node": "pve4ubuntu",
       "gpu": "RTX 4080",
       "status": "未計測"
     },
     {
       "job": "7689",
+      "scene": "c01",
       "node": "pve2ubuntu",
       "gpu": "RTX 5070 Ti",
       "status": "不合格",
@@ -183,13 +189,62 @@
       "error": "RuntimeError('Model-free motion gate did not meet distance/yaw limits')"
     },
     {
+      "job": "7690",
+      "scene": "g02",
+      "node": "pve2ubuntu",
+      "gpu": "RTX 5070 Ti",
+      "status": "運動値合格 / 接触あり",
+      "container_exit": 0,
+      "contacts": 3,
+      "episode_wall_s": 27.49231102806516,
+      "episode_sim_s": 27.15,
+      "reasons": "drive_smoke",
+      "gates": {
+        "straight_pulse": {
+          "commanded_forward_m": 1.0,
+          "commanded_yaw_deg": 0.0,
+          "measured_forward_m": 0.9943456058971719,
+          "measured_lateral_m": 0.024900922103940116,
+          "measured_yaw_deg": 2.27060001434106,
+          "passed": true
+        },
+        "straight_primitive": {
+          "commanded_forward_m": 1.0,
+          "commanded_yaw_deg": 0.0,
+          "measured_forward_m": 0.9836150511475694,
+          "measured_lateral_m": -0.00028849421488486796,
+          "measured_yaw_deg": 0.03931789856448809,
+          "passed": true
+        },
+        "left_primitive": {
+          "commanded_forward_m": 0.0,
+          "commanded_yaw_deg": 90.0,
+          "measured_forward_m": -0.006925878959840719,
+          "measured_lateral_m": -0.009232355644155784,
+          "measured_yaw_deg": 88.31175362367483,
+          "passed": true
+        },
+        "right_primitive": {
+          "commanded_forward_m": 0.0,
+          "commanded_yaw_deg": -90.0,
+          "measured_forward_m": 0.001193450934005455,
+          "measured_lateral_m": 0.004255749060882505,
+          "measured_yaw_deg": -87.96289161724015,
+          "passed": true
+        }
+      },
+      "error": null
+    },
+    {
       "job": "7691",
+      "scene": "c01",
       "node": "pve2ubuntu",
       "gpu": "RTX 5070 Ti",
       "status": "未計測"
     },
     {
       "job": "7692",
+      "scene": "c01",
       "node": "pve2ubuntu",
       "gpu": "RTX 5070 Ti",
       "status": "未計測"
