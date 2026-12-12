@@ -24,7 +24,19 @@ upstream=$(git -C "$navila" rev-parse HEAD)
 patch=$repo/bench/patches/navila-optional-intern-flash.patch
 intern=llava/model/multimodal_encoder/intern/modeling_intern_vit.py
 [[ $(git -C "$navila" status --porcelain --untracked-files=no) == " M $intern" ]]
-git -C "$navila" apply --reverse --check --unidiff-zero "$patch"
+# Rebuild from the pinned Git blob so extra edits in InternViT cannot pass.
+(
+  expected=$(mktemp -d)
+  trap 'find "$expected" -delete' EXIT
+  mkdir -p "$expected/$(dirname "$intern")"
+  git -C "$navila" show "$upstream:$intern" > "$expected/$intern"
+  git -C "$expected" init --quiet
+  git -C "$expected" apply --unidiff-zero < "$patch"
+  if ! cmp -s "$expected/$intern" "$navila/$intern"; then
+    printf '%s\n' 'InternViT differs from pinned NaVILA with the expected patch applied' >&2
+    exit 1
+  fi
+)
 printf 'navila_head=%s patch_sha256=%s\n' "$upstream" "$(sha256sum < "$patch" | cut -d ' ' -f 1)"
 
 export PYTHONPATH="$repo/src/rvln_remote:$navila:${NAVILA_RUNTIME_PATH:?set runtime dependencies}"
