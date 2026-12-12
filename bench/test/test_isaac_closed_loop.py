@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -79,3 +80,32 @@ def test_goal_evaluation_and_calibrated_turn_tolerance():
     assert not runner.primitive_turn_complete(0.04, 0.52, evaluator=False)
     assert runner.in_goal((2.10, 0.05, 0), (2.35, 0), 0.30)
     assert not runner.in_goal((1.90, 0.05, 0), (2.35, 0), 0.30)
+
+
+@pytest.mark.parametrize(
+    ("target", "finish", "expected"),
+    [
+        ((1.0, 0.0), (0.525, 0.0, 0.0), False),
+        ((1.0, 0.0), (0.970, 0.0, 0.025), True),
+        ((1.0, 0.0), (1.060, 0.0, 0.0), False),
+        ((0.0, math.pi / 2), (0.0, 0.0, math.radians(88)), True),
+        ((0.0, -math.pi / 2), (0.0, 0.0, math.radians(-86)), False),
+        ((0.0, -math.pi / 2), (0.0, 0.0, math.radians(-91)), True),
+        ((0.0, -math.pi / 2), (0.0, 0.0, math.radians(90)), False),
+    ],
+)
+def test_motion_gate_scores_settled_signed_displacement(target, finish, expected):
+    runner = load_runner()
+    assert runner.motion_gate((0.0, 0.0, 0.0), finish, *target)["passed"] is expected
+
+
+def test_motion_gate_uses_start_frame_and_wraps_heading():
+    runner = load_runner()
+    outcome = runner.motion_gate(
+        (3.0, 4.0, math.radians(179)),
+        (3.0, 4.0, math.radians(-91)),
+        0.0,
+        math.pi / 2,
+    )
+    assert outcome["passed"]
+    assert outcome["measured_yaw_deg"] == pytest.approx(90.0)

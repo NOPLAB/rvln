@@ -30,13 +30,31 @@ def in_goal(pose, goal, radius):
     return math.dist(pose[:2], goal) <= radius
 
 
+def motion_gate(start, finish, distance, angle):
+    """Project settled motion onto the start heading and check signed yaw."""
+    dx, dy = finish[0] - start[0], finish[1] - start[1]
+    c, s = math.cos(start[2]), math.sin(start[2])
+    forward, lateral = dx * c + dy * s, -dx * s + dy * c
+    yaw = math.remainder(finish[2] - start[2], math.tau)
+    distance_ok = not distance or abs(forward - distance) <= abs(distance) * 0.05
+    yaw_ok = abs(math.remainder(yaw - angle, math.tau)) <= math.radians(3)
+    return dict(
+        commanded_forward_m=distance,
+        commanded_yaw_deg=math.degrees(angle),
+        measured_forward_m=forward,
+        measured_lateral_m=lateral,
+        measured_yaw_deg=math.degrees(yaw),
+        passed=distance_ok and yaw_ok,
+    )
+
+
 class IsaacError(RuntimeError):
     """The simulator crashed or failed to shut down."""
 
 
 def main():
     from PIL import Image
-    from bench.navida_step import angle_delta, decode_action
+    from bench.navida_step import Action, angle_delta, decode_action
     from usim.bridges.ros_runtime import load_ros_python
     from usim.simulation import SimulationConfig
     from usim_isaacsim import IsaacSimulator
@@ -52,7 +70,7 @@ def main():
     p.add_argument("--max-sim-seconds", type=float, default=120)
     p.add_argument("--capture-goal", action="store_true")
     p.add_argument(
-        "--drive-smoke", action="store_true", help="check straight drive without a model"
+        "--drive-smoke", action="store_true", help="check velocity pulse and primitives"
     )
     p.add_argument("--rgbd", action="store_true", help="pass timestamp-matched depth to policy")
     p.add_argument("--waypoint-pd", action="store_true", help="use RVLN waypoint controller")
@@ -128,8 +146,8 @@ def main():
     pose_file = (args.out / "pose.csv").open("w", newline="", buffering=1)
     cmd_file = (args.out / "cmd.csv").open("w", newline="", buffering=1)
     poses, commands = csv.writer(pose_file), csv.writer(cmd_file)
-    poses.writerow(["t", "x", "y", "yaw"])
-    commands.writerow(["t", "v", "w"])
+    poses.writerow(["t", "x", "y", "yaw", "wall_s"])
+    commands.writerow(["t", "v", "w", "wall_s"])
 
     def on_pose(msg):
         nonlocal pose, pose_wall, pose_stamp, max_pose_gap, length
@@ -145,7 +163,7 @@ def main():
         new = (pt.x, pt.y, a)
         if recording and pose is not None:
             length += math.dist(pose[:2], new[:2])
-            poses.writerow([clock - t0, *new])
+            poses.writerow([sample[0] + sample[1] * 1e-9 - t0, *new, now - wall_start])
         pose = new
         pose_wall = now
 
@@ -222,7 +240,7 @@ def main():
             pub.publish(msg)
             last_cmd, last_active = now, active
             if recording:
-                commands.writerow([clock - t0, msg.linear.x, msg.angular.z])
+                commands.writerow([clock - t0, msg.linear.x, msg.angular.z, now - wall_start])
 
     def wait(pred, seconds, label):
         end = time.monotonic() + seconds
@@ -243,6 +261,7 @@ def main():
     drive_elapsed = 0.0
     wall_start = None
     diagnostic = None
+    gate_results = {}
 
     def budget(drive_total):
         if time.monotonic() >= wall_limit:
@@ -258,6 +277,52 @@ def main():
 
     def at_goal():
         return in_goal(pose, e["goal_xy"], goal_radius)
+
+    def run_primitive(action, i, *, scored):
+        nonlocal drive_elapsed, diagnostic
+        drive_start = clock
+        limit = None
+        px, py, pyaw = pose
+        primitive_start_wall = time.monotonic()
+        deadline = drive_start + 25
+        wall_deadline = primitive_start_wall + 60
+        while True:
+            now = time.monotonic()
+            remaining = action.distance - (
+                (pose[0] - px) * math.cos(pyaw) + (pose[1] - py) * math.sin(pyaw)
+            )
+            angle = angle_delta(pyaw + action.angle, pose[2])
+            if action.distance and remaining <= min(0.05, action.distance / 4):
+                break
+            if action.angle and primitive_turn_complete(
+                angle,
+                action.angle,
+                evaluator=scored and args.goal_auto_stop,
+            ):
+                break
+            diagnostic = dict(
+                action=i,
+                remaining_m=remaining if action.distance else None,
+                remaining_rad=angle if action.angle else None,
+                pose_age_s=now - pose_wall,
+                primitive_sim_s=clock - drive_start,
+                primitive_wall_s=now - primitive_start_wall,
+                episode_sim_s=clock - t0,
+            )
+            limit = budget(drive_elapsed + clock - drive_start) if scored else None
+            if scored and (limit or (args.goal_auto_stop and at_goal())):
+                break
+            if clock >= deadline:
+                raise TimeoutError(f"Primitive simulated motion deadline: {diagnostic}")
+            if now >= wall_deadline:
+                raise TimeoutError(f"Primitive wall watchdog expired: {diagnostic}")
+            v = min(0.1, max(0.04, remaining)) if action.distance else 0.0
+            w = max(-0.35, min(0.35, 2 * angle)) if action.angle else 0.0
+            tick(v, w)
+        drive_elapsed += clock - drive_start
+        settle = clock + 0.3
+        wait(lambda: clock >= settle, 10, "post-actuation settling")
+        return limit
 
     try:
         wait(lambda: rgb is not None and pose is not None and clock >= 2, 360, "RGB/pose startup")
@@ -280,7 +345,7 @@ def main():
             recording = True
             wall_start = time.monotonic()
             wall_limit = wall_start + args.wall_seconds
-            poses.writerow([0, *pose])
+            poses.writerow([0, *pose, 0])
             if args.drive_smoke:
                 until = clock + 5
                 watchdog = time.monotonic() + 30
@@ -288,6 +353,20 @@ def main():
                     if time.monotonic() >= watchdog or time.monotonic() - pose_wall > 2:
                         raise TimeoutError("Model-free drive watchdog expired")
                     tick(0.2)
+                settle = clock + 0.3
+                wait(lambda: clock >= settle, 10, "post-pulse settling")
+                gate_results["straight_pulse"] = motion_gate(start, pose, 1.0, 0.0)
+                for label, distance, angle in (
+                    ("straight_primitive", 1.0, 0.0),
+                    ("left_primitive", 0.0, math.pi / 2),
+                    ("right_primitive", 0.0, -math.pi / 2),
+                ):
+                    gate_start = pose
+                    run_primitive(Action(distance, angle), label, scored=False)
+                    gate_results[label] = motion_gate(gate_start, pose, distance, angle)
+                print("MOTION_GATE", json.dumps(gate_results), flush=True)
+                if not all(row["passed"] for row in gate_results.values()):
+                    raise RuntimeError("Model-free motion gate did not meet distance/yaw limits")
                 reason = "drive_smoke"
             for i in range(0 if args.drive_smoke else args.max_actions):
                 limit = budget(drive_elapsed)
@@ -360,46 +439,7 @@ def main():
                 if not action.distance and not action.angle:
                     reason = "model_stop"
                     break
-                px, py, pyaw = pose
-                primitive_start_wall = time.monotonic()
-                deadline = drive_start + 25
-                wall_deadline = primitive_start_wall + 60
-                while True:
-                    now = time.monotonic()
-                    remaining = action.distance - (
-                        (pose[0] - px) * math.cos(pyaw) + (pose[1] - py) * math.sin(pyaw)
-                    )
-                    angle = angle_delta(pyaw + action.angle, pose[2])
-                    if action.distance and remaining <= min(0.05, action.distance / 4):
-                        break
-                    if action.angle and primitive_turn_complete(
-                        angle,
-                        action.angle,
-                        evaluator=args.goal_auto_stop,
-                    ):
-                        break
-                    diagnostic = dict(
-                        action=i,
-                        remaining_m=remaining if action.distance else None,
-                        remaining_rad=angle if action.angle else None,
-                        pose_age_s=now - pose_wall,
-                        primitive_sim_s=clock - drive_start,
-                        primitive_wall_s=now - primitive_start_wall,
-                        episode_sim_s=clock - t0,
-                    )
-                    limit = budget(drive_elapsed + clock - drive_start)
-                    if limit or (args.goal_auto_stop and at_goal()):
-                        break
-                    if clock >= deadline:
-                        raise TimeoutError(f"Primitive simulated motion deadline: {diagnostic}")
-                    if now >= wall_deadline:
-                        raise TimeoutError(f"Primitive wall watchdog expired: {diagnostic}")
-                    v = min(0.1, max(0.04, remaining)) if action.distance else 0.0
-                    w = max(-0.35, min(0.35, 2 * angle)) if action.angle else 0.0
-                    tick(v, w)
-                drive_elapsed += clock - drive_start
-                settle = clock + 0.3
-                wait(lambda: clock >= settle, 10, "post-actuation settling")
+                limit = run_primitive(action, i, scored=True)
                 if args.goal_auto_stop and at_goal():
                     reason = "goal_radius"
                     break
@@ -408,12 +448,6 @@ def main():
                     break
             settle = clock + 0.3
             wait(lambda: clock >= settle, 10, "final settling")
-            if args.drive_smoke:
-                dx, dy = pose[0] - start[0], pose[1] - start[1]
-                projected = dx * math.cos(start[2]) + dy * math.sin(start[2])
-                if projected < 0.5:
-                    raise RuntimeError(f"Model-free straight drive moved only {projected:.3f} m")
-                print(f"DRIVE_SMOKE_OK forward={projected:.3f} m path={length:.3f} m", flush=True)
     except Exception as exc:
         reason = "isaac_error" if isinstance(exc, IsaacError) else "harness_error"
         error = repr(exc)
@@ -450,6 +484,7 @@ def main():
                 "rgb_callbacks": rgb_count,
                 "max_pose_wall_gap_s": max_pose_gap,
                 "last_primitive": diagnostic,
+                "motion_gate": gate_results,
                 "error": error,
                 "start_xyyaw": start,
                 "final_xyyaw": pose if start else None,
