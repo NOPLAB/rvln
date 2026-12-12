@@ -30,6 +30,15 @@ def in_goal(pose, goal, radius):
     return math.dist(pose[:2], goal) <= radius
 
 
+def forward_tolerance(distance):
+    return min(0.02, distance / 4)
+
+
+def forward_complete(remaining, target, heading_error):
+    """A forward primitive must also keep its initial heading."""
+    return remaining <= forward_tolerance(target) and abs(heading_error) <= math.radians(1.5)
+
+
 def motion_gate(start, finish, distance, angle):
     """Project settled motion onto the start heading and check signed yaw."""
     dx, dy = finish[0] - start[0], finish[1] - start[1]
@@ -292,7 +301,7 @@ def main():
                 (pose[0] - px) * math.cos(pyaw) + (pose[1] - py) * math.sin(pyaw)
             )
             angle = angle_delta(pyaw + action.angle, pose[2])
-            if action.distance and remaining <= min(0.05, action.distance / 4):
+            if action.distance and forward_complete(remaining, action.distance, angle):
                 break
             if action.angle and primitive_turn_complete(
                 angle,
@@ -303,7 +312,7 @@ def main():
             diagnostic = dict(
                 action=i,
                 remaining_m=remaining if action.distance else None,
-                remaining_rad=angle if action.angle else None,
+                remaining_rad=angle,
                 pose_age_s=now - pose_wall,
                 primitive_sim_s=clock - drive_start,
                 primitive_wall_s=now - primitive_start_wall,
@@ -316,8 +325,12 @@ def main():
                 raise TimeoutError(f"Primitive simulated motion deadline: {diagnostic}")
             if now >= wall_deadline:
                 raise TimeoutError(f"Primitive wall watchdog expired: {diagnostic}")
-            v = min(0.1, max(0.04, remaining)) if action.distance else 0.0
-            w = max(-0.35, min(0.35, 2 * angle)) if action.angle else 0.0
+            v = (
+                min(0.1, max(0.04, remaining))
+                if action.distance and remaining > forward_tolerance(action.distance)
+                else 0.0
+            )
+            w = max(-0.35, min(0.35, 2 * angle))
             tick(v, w)
         drive_elapsed += clock - drive_start
         settle = clock + 0.3

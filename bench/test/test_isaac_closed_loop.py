@@ -109,3 +109,10 @@ def test_motion_gate_uses_start_frame_and_wraps_heading():
     )
     assert outcome["passed"]
     assert outcome["measured_yaw_deg"] == pytest.approx(90.0)
+
+
+def test_forward_primitive_requires_distance_and_heading():
+    runner = load_runner()
+    assert not runner.forward_complete(0.03, 1.0, 0.0)
+    assert not runner.forward_complete(0.01, 1.0, math.radians(9))
+    assert runner.forward_complete(0.01, 1.0, math.radians(1))
