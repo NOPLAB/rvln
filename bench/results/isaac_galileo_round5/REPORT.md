@@ -39,6 +39,12 @@
   適用でき、c01 の残差を車輪形状だけに帰属できません。ログ上のコンタクト 3 件は
   すべて 0.117–0.283 物理秒で最初の非ゼロ指令 (2.067 秒) より前、車輪から環境の
   結合メッシュへの接触です。走行中の障害物衝突として解釈しません。
+- USD の合成でも差を確認しました。c01 は runner の `/physicsScene` に加え、参照で
+  `/World/Environment/Physics` が有効になります。g02 は runner の 1 個のみで、手動
+  ステップのネイティブ時間は 16.667 ms（c01 は 33.333 ms）。重複シーンだけを除いた
+  c01 比較 #7693 を投入済みで、残る距離不足への寄与はこの比較で切り分けます。
+- 車輪衝突形状だけ円筒にした #7691 は車輪中央値 2.625 rad/s に対し並進は実質 0 m。
+  `TimeoutError: Primitive simulated motion deadline` で終了したため採用しません。
 - pve4ubuntu RTX 4080 の旧構成 #7681 は `VkResult: ERROR_INCOMPATIBLE_DRIVER`、次いで
   `RuntimeError: Isaac camera produced no new completed RGB-D frame for 180 seconds`。
   絶対パスの ICD とローダーログを使う #7687 は既存 GPU ジョブ #7682 の後を待機中。
