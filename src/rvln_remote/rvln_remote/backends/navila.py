@@ -100,7 +100,7 @@ class NaVILABackend(VLABackend):
                     f"no layers assigned to {target}: {device_map!r}. "
                     "Free GPU memory or select a GPU with more VRAM."
                 )
-        self._device = device
+        self._device = target
         self._torch = torch
         self._tokenizer = tokenizer
         # Keep the dispatcher hooks; offloaded weights are represented by meta tensors.

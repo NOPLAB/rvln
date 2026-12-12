@@ -90,6 +90,32 @@ def test_navila_releases_unused_cuda_cache_before_budgeting(runtime):
     assert runtime.load.call_args.kwargs["max_memory"][1] == 11 * _GIB
 
 
+def test_navila_inference_keeps_load_time_cuda_index(runtime):
+    backend = NaVILABackend(checkpoint_dir="checkpoint", device="cuda")
+    runtime.cuda.current_device = lambda: 0
+
+    def move_tensor(device, **_kwargs):
+        # Bare CUDA follows the current device at transfer time.
+        device = str(device)
+        return f"cuda:{runtime.cuda.current_device()}" if device == "cuda" else device
+
+    images = runtime.process_images.return_value
+    images.to.side_effect = move_tensor
+    tokens = sys.modules["llava.mm_utils"].tokenizer_image_token.return_value
+    tokens.unsqueeze.return_value.to.side_effect = move_tensor
+
+    backend.infer(
+        current_image=Image.new("RGB", (1, 1)),
+        lang_instruction="Go down the hallway.",
+        goal_image=None,
+        goal_pose_xy_theta=None,
+    )
+
+    generated = runtime.model.generate.call_args
+    assert (generated.args[0], generated.kwargs["images"]) == ("cuda:1", "cuda:1")
+    assert backend.model_info().device == "cuda:1"
+
+
 def test_navila_reset_isolates_same_instruction_episodes(runtime):
     backend = NaVILABackend(checkpoint_dir="checkpoint", device="cuda:1")
 
