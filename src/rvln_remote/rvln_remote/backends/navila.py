@@ -62,6 +62,7 @@ class NaVILABackend(VLABackend):
     """Run the official NaVILA checkpoint on a GPU and return one short action."""
 
     def __init__(self, *, checkpoint_dir: str, device: str = "cuda:0") -> None:
+        import psutil
         import torch
         from llava.conversation import SeparatorStyle, conv_templates
         from llava.constants import IMAGE_TOKEN_INDEX
@@ -71,11 +72,39 @@ class NaVILABackend(VLABackend):
         if not device.startswith("cuda") or not torch.cuda.is_available():
             raise ValueError("NaVILA upstream inference requires a CUDA device")
         model_name = checkpoint_dir.rstrip("/").split("/")[-1]
-        tokenizer, model, processor, _ = load_pretrained_model(checkpoint_dir, model_name)
-        self._device = device
+        with torch.cuda.device(device):
+            # Upstream only honors automatic placement when device is "cuda".
+            # Release unused allocator blocks so the driver reports them as free.
+            torch.cuda.empty_cache()
+            free_bytes, _ = torch.cuda.mem_get_info()
+            # Leave 3 GiB for vision, temporary offloaded weights, and generation.
+            gpu_budget = max(0, free_bytes - 3 * 1024**3)
+            gpu_index = torch.cuda.current_device()
+            target = f"cuda:{gpu_index}"
+            if gpu_budget == 0:
+                raise RuntimeError(f"NaVILA: insufficient VRAM on {target} after 3 GiB reserve")
+            max_memory = {gpu_index: gpu_budget, "cpu": psutil.virtual_memory().available}
+            # NaVILA generates autoregressively; the OpenVLA-OFT SDPA fork is bidirectional.
+            tokenizer, model, processor, _ = load_pretrained_model(
+                checkpoint_dir, model_name, max_memory=max_memory, attn_implementation="eager"
+            )
+            # The vision tower can be on CUDA even when the LLM is entirely on CPU.
+            device_map = getattr(model.get_llm(), "hf_device_map", None)
+            if not device_map or not any(
+                placement == gpu_index or str(placement) == target
+                for placement in device_map.values()
+            ):
+                raise RuntimeError(
+                    f"NaVILA: insufficient VRAM for LLM placement on {target} "
+                    f"(budget {gpu_budget / 1024**3:.2f} GiB after 3 GiB reserve); "
+                    f"no layers assigned to {target}: {device_map!r}. "
+                    "Free GPU memory or select a GPU with more VRAM."
+                )
+        self._device = target
         self._torch = torch
         self._tokenizer = tokenizer
-        self._model = model.to(device).eval()
+        # Keep the dispatcher hooks; offloaded weights are represented by meta tensors.
+        self._model = model.eval()
         self._processor = processor
         self._conv_templates = conv_templates
         self._separator_style = SeparatorStyle
@@ -86,6 +115,11 @@ class NaVILABackend(VLABackend):
         self._checkpoint_dir = checkpoint_dir
         self._num_frames = int(model.config.num_video_frames)
         self._frames = deque(maxlen=256)
+        self._instruction = None
+
+    def reset(self) -> None:
+        """Start a new episode without reloading weights or changing device placement."""
+        self._frames.clear()
         self._instruction = None
 
     def warmup(self, num_iters: int = 1) -> None:
