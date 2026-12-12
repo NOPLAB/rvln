@@ -1,0 +1,507 @@
+[
+  {
+    "event": "load",
+    "ms": 73442.831043154,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "capacity_bytes": 16652042240,
+    "torch": "2.11.0+cu130",
+    "dtype": "torch.float16",
+    "device_map": {
+      "model.embed_tokens": 0,
+      "model.layers.0": 0,
+      "model.layers.1": 0,
+      "model.layers.2": 0,
+      "model.layers.3": 0,
+      "model.layers.4": 0,
+      "model.layers.5": 0,
+      "model.layers.6": 0,
+      "model.layers.7": 0,
+      "model.layers.8": 0,
+      "model.layers.9": 0,
+      "model.layers.10": 0,
+      "model.layers.11": 0,
+      "model.layers.12": 0,
+      "model.layers.13": 0,
+      "model.layers.14": 0,
+      "model.layers.15": 0,
+      "model.layers.16": 0,
+      "model.layers.17": 0,
+      "model.layers.18": 0,
+      "model.layers.19": 0,
+      "model.layers.20": 0,
+      "model.layers.21": 0,
+      "model.layers.22": 0,
+      "model.layers.23": 0,
+      "model.layers.24": 0,
+      "model.layers.25": "cpu",
+      "model.layers.26": "cpu",
+      "model.layers.27": "cpu",
+      "model.layers.28": "cpu",
+      "model.layers.29": "cpu",
+      "model.layers.30": "cpu",
+      "model.layers.31": "cpu",
+      "model.norm": "cpu",
+      "lm_head": "cpu"
+    },
+    "frames": 8,
+    "allocated": 13031232000,
+    "reserved": 13058965504,
+    "peak_allocated": 13031232000,
+    "peak_reserved": 13058965504
+  },
+  {
+    "event": "sample",
+    "image": "robot_source.jpg",
+    "sample": 1,
+    "seed": 6121101,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 6684.620914980769,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 6684.689741116017,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15550382080
+  },
+  {
+    "event": "sample",
+    "image": "robot_source.jpg",
+    "sample": 2,
+    "seed": 6121102,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 4236.042004078627,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 4236.102950992063,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15667822592
+  },
+  {
+    "event": "sample",
+    "image": "robot_source.jpg",
+    "sample": 3,
+    "seed": 6121103,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 4232.7245499473065,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 4232.781601836905,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15531507712
+  },
+  {
+    "event": "sample",
+    "image": "robot_source.jpg",
+    "sample": 4,
+    "seed": 6121104,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 4274.731218116358,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 4274.79046699591,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "robot_source.jpg",
+    "sample": 5,
+    "seed": 6121105,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 4197.178702102974,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 4197.238671127707,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "50_orig.jpg",
+    "sample": 1,
+    "seed": 6121101,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 4231.935722054914,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 4231.99760587886,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "50_orig.jpg",
+    "sample": 2,
+    "seed": 6121102,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 4296.116780955344,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 4296.173277078196,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "50_orig.jpg",
+    "sample": 3,
+    "seed": 6121103,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 4263.284164946526,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 4263.347332831472,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "50_orig.jpg",
+    "sample": 4,
+    "seed": 6121104,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 4192.687847884372,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 4192.749134963378,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "50_orig.jpg",
+    "sample": 5,
+    "seed": 6121105,
+    "action": "forward 75 cm",
+    "embedding": [
+      0.75,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "inference_ms": 4143.332168227062,
+    "raw_response": "The next action is move forward 75 cm.",
+    "wall_ms": 4143.388494849205,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-1.png",
+    "sample": 1,
+    "seed": 6121101,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4174.74031005986,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4178.07276500389,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-1.png",
+    "sample": 2,
+    "seed": 6121102,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4193.183691939339,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4193.243209971115,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-1.png",
+    "sample": 3,
+    "seed": 6121103,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4155.654987087473,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4155.714182881638,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-1.png",
+    "sample": 4,
+    "seed": 6121104,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4195.123834069818,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4195.180793991312,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-1.png",
+    "sample": 5,
+    "seed": 6121105,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4215.48604615964,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4215.546778868884,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-2.png",
+    "sample": 1,
+    "seed": 6121101,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4230.76814902015,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4230.83101096563,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-2.png",
+    "sample": 2,
+    "seed": 6121102,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4098.408906953409,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4098.469095071778,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-2.png",
+    "sample": 3,
+    "seed": 6121103,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4282.550499076024,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4282.611357048154,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-2.png",
+    "sample": 4,
+    "seed": 6121104,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4141.275338828564,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4141.333683161065,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-2.png",
+    "sample": 5,
+    "seed": 6121105,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4138.606768101454,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4138.6636309325695,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-3.png",
+    "sample": 1,
+    "seed": 6121101,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4276.124106021598,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4276.180824963376,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-3.png",
+    "sample": 2,
+    "seed": 6121102,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4172.833934891969,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4172.898260876536,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-3.png",
+    "sample": 3,
+    "seed": 6121103,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4291.724235052243,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4291.78901296109,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-3.png",
+    "sample": 4,
+    "seed": 6121104,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4225.726188858971,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4225.785753224045,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "sample",
+    "image": "K2-3.png",
+    "sample": 5,
+    "seed": 6121105,
+    "action": "turn left 45 deg",
+    "embedding": [
+      0.0,
+      0.0,
+      0.7071067690849304,
+      0.7071067690849304
+    ],
+    "inference_ms": 4191.389030078426,
+    "raw_response": "The next action is turn left 45 degree.",
+    "wall_ms": 4191.452123923227,
+    "peak_allocated": 15443674624,
+    "peak_reserved": 15535702016
+  },
+  {
+    "event": "done",
+    "succeeded": 25,
+    "failed": 0
+  }
+]
