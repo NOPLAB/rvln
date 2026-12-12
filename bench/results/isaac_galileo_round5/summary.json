@@ -1,0 +1,142 @@
+{
+  "gates": [
+    {
+      "job": "7612",
+      "node": "pve2ubuntu",
+      "gpu": "RTX 5070 Ti",
+      "status": "不合格",
+      "container_exit": 0,
+      "contacts": 0,
+      "episode_wall_s": 0.9882464471738786,
+      "episode_sim_s": 5.300000275999999,
+      "reasons": "drive_smoke",
+      "gates": {
+        "straight_pulse": {
+          "measured_forward_m": 0.5247580719621499,
+          "measured_yaw_deg": 0.2051273366697708,
+          "passed": false
+        }
+      },
+      "error": null
+    },
+    {
+      "job": "7676",
+      "node": "pve2ubuntu",
+      "gpu": "RTX 5070 Ti",
+      "status": "不合格",
+      "container_exit": 0,
+      "contacts": 0,
+      "episode_wall_s": 0.918551451060921,
+      "episode_sim_s": 5.3000002770000005,
+      "reasons": "drive_smoke",
+      "gates": {
+        "straight_pulse": {
+          "measured_forward_m": 0.5171978721773031,
+          "measured_yaw_deg": -1.6698090194667448,
+          "passed": false
+        }
+      },
+      "error": null
+    },
+    {
+      "job": "7683",
+      "node": "pve2ubuntu",
+      "gpu": "RTX 5070 Ti",
+      "status": "不合格",
+      "container_exit": 1,
+      "contacts": 0,
+      "episode_wall_s": 6.199516309890896,
+      "episode_sim_s": 29.75,
+      "reasons": "harness_error",
+      "gates": {
+        "straight_pulse": {
+          "commanded_forward_m": 1.0,
+          "commanded_yaw_deg": 0.0,
+          "measured_forward_m": 0.842228681314132,
+          "measured_lateral_m": 0.00948472150935565,
+          "measured_yaw_deg": 0.7703862036351335,
+          "passed": false
+        },
+        "straight_primitive": {
+          "commanded_forward_m": 1.0,
+          "commanded_yaw_deg": 0.0,
+          "measured_forward_m": 0.9473728978182387,
+          "measured_lateral_m": 0.0847475693625218,
+          "measured_yaw_deg": 10.027920943303174,
+          "passed": false
+        },
+        "left_primitive": {
+          "commanded_forward_m": 0.0,
+          "commanded_yaw_deg": 90.0,
+          "measured_forward_m": -0.09531854616815293,
+          "measured_lateral_m": -0.06697214871612654,
+          "measured_yaw_deg": 88.38773346582026,
+          "passed": true
+        },
+        "right_primitive": {
+          "commanded_forward_m": 0.0,
+          "commanded_yaw_deg": -90.0,
+          "measured_forward_m": -0.05748022111407379,
+          "measured_lateral_m": 0.047394267753136946,
+          "measured_yaw_deg": -89.08450860522056,
+          "passed": true
+        }
+      },
+      "error": "RuntimeError('Model-free motion gate did not meet distance/yaw limits')"
+    },
+    {
+      "job": "7686",
+      "node": "pve2ubuntu",
+      "gpu": "RTX 5070 Ti",
+      "status": "不合格",
+      "container_exit": 1,
+      "contacts": 0,
+      "episode_wall_s": 31.437714293133467,
+      "episode_sim_s": 30.916666666,
+      "reasons": "harness_error",
+      "gates": {
+        "straight_pulse": {
+          "commanded_forward_m": 1.0,
+          "commanded_yaw_deg": 0.0,
+          "measured_forward_m": 0.8327621587719556,
+          "measured_lateral_m": -0.005367852441868704,
+          "measured_yaw_deg": -1.8327231068264038,
+          "passed": false
+        },
+        "straight_primitive": {
+          "commanded_forward_m": 1.0,
+          "commanded_yaw_deg": 0.0,
+          "measured_forward_m": 0.978277465062634,
+          "measured_lateral_m": -0.0007412157031023159,
+          "measured_yaw_deg": 0.3534452031277583,
+          "passed": true
+        },
+        "left_primitive": {
+          "commanded_forward_m": 0.0,
+          "commanded_yaw_deg": 90.0,
+          "measured_forward_m": -0.07347621391886171,
+          "measured_lateral_m": -0.0632452325030804,
+          "measured_yaw_deg": 88.3158431655616,
+          "passed": true
+        },
+        "right_primitive": {
+          "commanded_forward_m": 0.0,
+          "commanded_yaw_deg": -90.0,
+          "measured_forward_m": -0.05855195583246345,
+          "measured_lateral_m": 0.049942164473677046,
+          "measured_yaw_deg": -89.13159140836362,
+          "passed": true
+        }
+      },
+      "error": "RuntimeError('Model-free motion gate did not meet distance/yaw limits')"
+    },
+    {
+      "job": "7687",
+      "node": "pve4ubuntu",
+      "gpu": "RTX 4080",
+      "status": "未計測"
+    }
+  ],
+  "planned_model_runs": 90,
+  "scored_runs": 0
+}

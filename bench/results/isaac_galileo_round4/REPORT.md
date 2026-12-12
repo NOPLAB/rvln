@@ -1,3 +1,5 @@
+> **再評価対象（採点外）:** この資料は Isaac の物理時刻修正前の測定です。SR・SPL 等をモデル比較に使わないでください。[Round 5 検証状況](../isaac_galileo_round5/REPORT.md) を参照。
+
 # Isaac Galileo ベンチマーク — round 4 暫定報告
 
 **集計は暫定。未完了・無効のジョブは SR/SPL 等に含めない。**
