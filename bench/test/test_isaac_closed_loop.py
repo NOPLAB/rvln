@@ -64,6 +64,17 @@ def load_runner():
     return runner
 
 
+@pytest.mark.parametrize("episode", ["c01", "g01", "g02", "g03", "g04"])
+def test_scored_budget_defaults_are_independent_of_scene_and_controller(episode):
+    runner = load_runner()
+    for controller in ([], ["--waypoint-pd"]):
+        args = runner.parse_args(["episodes.json", episode, "world", "robot", "out", *controller])
+        assert args.drive_budget
+        assert args.max_sim_seconds == 120
+        assert args.max_actions == 20
+        assert args.wall_seconds == 480
+
+
 def test_deadlines_use_drive_budget_and_distinguish_stale_pose():
     """Inferred wall delays and episode budget are not primitive errors."""
     runner = load_runner()

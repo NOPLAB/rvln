@@ -66,13 +66,8 @@ class IsaacError(RuntimeError):
     """The simulator crashed or failed to shut down."""
 
 
-def main():
-    from PIL import Image
-    from bench.navida_step import Action, angle_delta, decode_action
-    from usim.bridges.ros_runtime import load_ros_python
-    from usim.simulation import SimulationConfig
-    from usim_isaacsim import IsaacSimulator
-
+def parse_args(argv=None):
+    """Parse scene-independent scoring limits without importing ROS or Isaac."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("episodes", type=Path)
     p.add_argument("episode")
@@ -88,14 +83,30 @@ def main():
     )
     p.add_argument("--rgbd", action="store_true", help="pass timestamp-matched depth to policy")
     p.add_argument("--waypoint-pd", action="store_true", help="use RVLN waypoint controller")
-    p.add_argument(
-        "--drive-budget", action="store_true", help="count simulated actuation time only"
+    budget = p.add_mutually_exclusive_group()
+    budget.add_argument(
+        "--drive-budget", action="store_true", default=True,
+        help="count simulated actuation time only (default)",
+    )
+    budget.add_argument(
+        "--episode-budget", dest="drive_budget", action="store_false",
+        help="count the full simulation clock (legacy comparisons only)",
     )
     p.add_argument(
         "--goal-auto-stop", action="store_true", help="use evaluator stop for all policies"
     )
-    p.add_argument("--wall-seconds", type=float, default=330, help="wall clock watchdog")
-    args = p.parse_args()
+    p.add_argument("--wall-seconds", type=float, default=480, help="wall clock watchdog")
+    return p.parse_args(argv)
+
+
+def main():
+    from PIL import Image
+    from bench.navida_step import Action, angle_delta, decode_action
+    from usim.bridges.ros_runtime import load_ros_python
+    from usim.simulation import SimulationConfig
+    from usim_isaacsim import IsaacSimulator
+
+    args = parse_args()
     if args.waypoint_pd:
         from rvln_edge.waypoint_pd import PathPoint, WaypointPD
 
@@ -498,6 +509,12 @@ def main():
                 "valid_run": valid,
                 "isaac_errors": errors,
                 "isaac_thread_alive": thread.is_alive(),
+                "budget": {
+                    "sim_time_basis": "drive" if args.drive_budget else "episode",
+                    "sim_seconds": args.max_sim_seconds,
+                    "max_actions": args.max_actions,
+                    "wall_seconds": args.wall_seconds,
+                },
                 "episode_sim_s": clock - t0 if start else None,
                 "drive_sim_s": drive_elapsed if start else None,
                 "episode_wall_s": wall_end - wall_start if start else None,
