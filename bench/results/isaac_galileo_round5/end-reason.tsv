@@ -8,4 +8,4 @@ job	scene	node	status	end_reason	container_exit
 7690	g02	pve2ubuntu	運動値合格 / 接触あり	drive_smoke	0
 7691	c01	pve2ubuntu	不合格	harness_error	1
 7692	c01	pve2ubuntu	不合格	harness_error	1
-7693	c01	pve2ubuntu	未計測	—	—
+7693	c01	pve2ubuntu	不合格	harness_error	1
