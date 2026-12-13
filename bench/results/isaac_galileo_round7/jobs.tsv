@@ -1,0 +1,7 @@
+model	worker	worker_node	array	isaac_node	stop	gate	audit	audit_node
+cma	7770	pve2ubuntu	7771	pve4ubuntu	7772	7704	7773	pve2ubuntu
+navila	7774	pve4ubuntu	7775	pve2ubuntu	7776	7702	7777	pve2ubuntu
+omnivla	7778	pve4ubuntu	7779	pve2ubuntu	7780	7702	7781	pve2ubuntu
+navida	7782	pve2ubuntu	7783	pve4ubuntu	7784	7704	7785	pve2ubuntu
+omnivla_edge	7786	pve2ubuntu	7787	pve4ubuntu	7788	7704	7789	pve2ubuntu
+asyncvla	7790	pve4ubuntu	7791	pve2ubuntu	7792	7702	7793	pve2ubuntu
