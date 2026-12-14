@@ -50,3 +50,24 @@ def test_navila_padding_retains_current_frame():
     assert len(frames) == 8
     assert frames[-1] is current
     assert frames[0].getpixel((0, 0)) == (0, 0, 0)
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        "",
+        "<|eot_id|>",
+        "The next action is stop. The next action is move forward 75 cm.",
+        "The next action is move forward 0 cm.",
+        "The next action is turn left 0 degrees.",
+    ],
+)
+def test_navila_fails_closed_on_empty_ambiguous_or_zero_motion(response):
+    with pytest.raises(ValueError):
+        action_to_embedding(response)
+
+
+def test_navila_accepts_maximum_forward_action():
+    np.testing.assert_array_equal(
+        action_to_embedding("The next action is move forward 75 cm"), [[0.75, 0.0, 1.0, 0.0]]
+    )
