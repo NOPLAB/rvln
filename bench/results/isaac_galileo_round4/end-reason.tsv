@@ -1,0 +1,78 @@
+slurm_job_id	model	episode	seed	protocol	end_reason	valid_run	slurm_state	slurm_exit_code	slurm_node	gpu	container_exit	error
+7589	asyncvla	g01	0	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7594	asyncvla	g01	1	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7599	asyncvla	g01	2	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7590	asyncvla	g02	0	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7595	asyncvla	g02	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7600	asyncvla	g02	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7591	asyncvla	g03	0	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7596	asyncvla	g03	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7601	asyncvla	g03	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7592	asyncvla	g04	0	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7597	asyncvla	g04	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7602	asyncvla	g04	2	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7520	cma	g01	0	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7535	cma	g01	1	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7550	cma	g01	2	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7521	cma	g02	0	legacy-galileo	harness_error	False	—	—	—	—	1	TimeoutError('primitive motion deadline or stale ground-truth pose')
+7538	cma	g02	1	legacy-galileo	harness_error	False	—	—	—	—	1	TimeoutError('primitive motion deadline or stale ground-truth pose')
+7553	cma	g02	2	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7522	cma	g03	0	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7541	cma	g03	1	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7556	cma	g03	2	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7523	cma	g04	0	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7544	cma	g04	1	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7559	cma	g04	2	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7515	navida	g01	0	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7534	navida	g01	1	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7549	navida	g01	2	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7516	navida	g02	0	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7537	navida	g02	1	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7552	navida	g02	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7517	navida	g03	0	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7540	navida	g03	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7555	navida	g03	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7518	navida	g04	0	legacy-galileo	action_limit	True	—	—	—	—	0	—
+7543	navida	g04	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7558	navida	g04	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7571	omnivla	g01	0	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7576	omnivla	g01	1	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7581	omnivla	g01	2	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7572	omnivla	g02	0	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7577	omnivla	g02	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7582	omnivla	g02	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7573	omnivla	g03	0	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7578	omnivla	g03	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7583	omnivla	g03	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7574	omnivla	g04	0	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7579	omnivla	g04	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7584	omnivla	g04	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7525	omnivla_edge	g01	0	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7536	omnivla_edge	g01	1	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7551	omnivla_edge	g01	2	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7526	omnivla_edge	g02	0	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7539	omnivla_edge	g02	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7554	omnivla_edge	g02	2	legacy-galileo	goal_reached	True	—	—	—	—	0	—
+7527	omnivla_edge	g03	0	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7542	omnivla_edge	g03	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7557	omnivla_edge	g03	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7528	omnivla_edge	g04	0	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7545	omnivla_edge	g04	1	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7560	omnivla_edge	g04	2	legacy-galileo	legacy_time_limit	True	—	—	—	—	0	—
+7643	navida	c01	0	active-drive-c01	action_limit	True	COMPLETED	0:0	pve2ubuntu	NVIDIA GeForce RTX 5070 Ti (UUID: GPU-78dedba7-5d72-0489-29bd-818ca80de7be)	0	—
+7644	navida	c01	1	active-drive-c01	action_limit	True	COMPLETED	0:0	pve2ubuntu	NVIDIA GeForce RTX 5070 Ti (UUID: GPU-78dedba7-5d72-0489-29bd-818ca80de7be)	0	—
+7645	navida	c01	2	active-drive-c01	running	False	RUNNING	0:0	pve2ubuntu	NVIDIA GeForce RTX 5070 Ti (UUID: GPU-78dedba7-5d72-0489-29bd-818ca80de7be)	—	—
+7646	cma	c01	0	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7647	cma	c01	1	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7648	cma	c01	2	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7649	omnivla_edge	c01	0	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7650	omnivla_edge	c01	1	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7651	omnivla_edge	c01	2	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7652	cma	g02	0	episode-time-galileo-fixed	pending	False	PENDING	0:0	None assigned	—	—	—
+7653	cma	g02	1	episode-time-galileo-fixed	pending	False	PENDING	0:0	None assigned	—	—	—
+7659	omnivla	c01	0	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7660	omnivla	c01	1	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7661	omnivla	c01	2	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7664	asyncvla	c01	0	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7665	asyncvla	c01	1	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—
+7666	asyncvla	c01	2	active-drive-c01	pending	False	PENDING	0:0	None assigned	—	—	—

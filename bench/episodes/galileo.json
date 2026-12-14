@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "dataset": {
+    "title": "NVIDIA PhysicalAI-Robotics-NuRec",
+    "scene": "nova_carter-galileo",
+    "source": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-NuRec",
+    "revision": "eadf6816a63fd5b2a66cc1066b5369b6bd44ae06",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "world": "particle_sh_optimized.usdz",
+    "map": "occupancy_map.yaml",
+    "map_image_sha256": "8b5b3ba57bbc2f1aa8ec3bb0fa8ab740676456974ea20731d3ab758a3983fc02",
+    "map_resolution_m": 0.02,
+    "map_origin_xy": [
+      -9.6,
+      -6.24
+    ],
+    "inflation_m": 0.3,
+    "shortest_path": "8-connected A* to a free goal-region cell; no corner cutting"
+  },
+  "episodes": [
+    {
+      "id": "g01",
+      "scene": "galileo",
+      "start_xyyaw": [
+        1.685914284,
+        2.381952283,
+        3.0993086736723763
+      ],
+      "goal_xy": [
+        -0.38911208,
+        2.428493262
+      ],
+      "goal_yaw": 3.0993086736723763,
+      "goal_radius_m": 0.5,
+      "text": "Go straight between the purple crates and the green-labeled pallet. Stop facing the dark shutter once both stacks are behind you.",
+      "shortest_m": 1.59731,
+      "min_straight_clearance_m": 0.552,
+      "max_capture_route_offset_m": 0.259
+    },
+    {
+      "id": "g02",
+      "scene": "galileo",
+      "start_xyyaw": [
+        -2.692374942,
+        5.117170337,
+        -0.03364412466018706
+      ],
+      "goal_xy": [
+        0.45,
+        5.01
+      ],
+      "goal_yaw": -0.03364412466018706,
+      "goal_radius_m": 0.5,
+      "text": "Follow the white line along the left wall. Stop in the open aisle before the purple crates on the right.",
+      "shortest_m": 2.667553,
+      "min_straight_clearance_m": 0.412,
+      "max_capture_route_offset_m": 0.26
+    },
+    {
+      "id": "g03",
+      "scene": "galileo",
+      "start_xyyaw": [
+        -2.099765547,
+        0.124947106,
+        -0.07891310897716937
+      ],
+      "goal_xy": [
+        1.1,
+        -0.11
+      ],
+      "goal_yaw": -0.07891310897716937,
+      "goal_radius_m": 0.5,
+      "text": "Go straight across the open floor toward the white wheeled robot. Stop on the floor in front of it without touching it.",
+      "shortest_m": 2.764132,
+      "min_straight_clearance_m": 0.532,
+      "max_capture_route_offset_m": 0.271
+    },
+    {
+      "id": "g04",
+      "scene": "galileo",
+      "start_xyyaw": [
+        -3.59,
+        2.47,
+        0.0
+      ],
+      "goal_xy": [
+        0.45,
+        2.47
+      ],
+      "goal_yaw": 0.0,
+      "goal_radius_m": 0.5,
+      "text": "Go straight between the purple crates on the left and the tall boxes on the right. Stop in the open aisle just beyond the stacks.",
+      "shortest_m": 3.54,
+      "min_straight_clearance_m": 0.532,
+      "max_capture_route_offset_m": 0.265
+    }
+  ]
+}
