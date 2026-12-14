@@ -85,11 +85,15 @@ def parse_args(argv=None):
     p.add_argument("--waypoint-pd", action="store_true", help="use RVLN waypoint controller")
     budget = p.add_mutually_exclusive_group()
     budget.add_argument(
-        "--drive-budget", action="store_true", default=True,
+        "--drive-budget",
+        action="store_true",
+        default=True,
         help="count simulated actuation time only (default)",
     )
     budget.add_argument(
-        "--episode-budget", dest="drive_budget", action="store_false",
+        "--episode-budget",
+        dest="drive_budget",
+        action="store_false",
         help="count the full simulation clock (legacy comparisons only)",
     )
     p.add_argument(
